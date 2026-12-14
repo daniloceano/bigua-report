@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: blob:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Biguá no Atlântico Sul | Biguá</title>
+  <link rel="stylesheet" href="assets/report.css">
+  <script defer src="assets/report.js"></script>
+  
+  
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="institution">
+        <img src="assets/master-logo.png" alt="Logo do laboratório MASTER" width="402" height="237">
+        <div><strong>MASTER · IAG-USP</strong><span>Meteorologia Aplicada a Sistemas de Tempo Regionais</span></div>
+      </div>
+      <a class="brand" href="index.html">Relatório científico Biguá</a>
+    </div>
+  </header>
+  <div class="container page-grid">
+    <aside>
+      <nav aria-label="Índice do relatório">
+        <p class="nav-title">Índice</p>
+        <ul><li><span aria-current="page">Visão geral</span></li><li><a href="analyses/sinotica.html">Evolução sinótica</a></li><li><a href="analyses/01_lec.html">Ciclo de Energia de Lorenz</a></li></ul>
+      </nav>
+    </aside>
+    <main id="conteudo" tabindex="-1">
+      <p class="note"><strong>Resultados preliminares, ainda não revisados cientificamente.</strong></p>
+      <p class="eyebrow">Relatório científico · dezembro de 2024</p>
+<h1>Biguá no Atlântico Sul</h1>
+<p class="intro">Formação, transição e evolução do ciclone Biguá. O relatório reúne as evidências usadas para investigar o caso e orientar a discussão científica do manuscrito.</p>
+
+<section id="objetivos">
+  <h2>Objetivos do estudo</h2>
+  <p>Investigar como se formou e evoluiu o Biguá, identificar as transferências de energia ao longo da sua trajetória e avaliar de que forma reanálises e simulações representam sua transição. A comparação entre configurações depende da disponibilidade dos dados e da verificação das condições de análise.</p>
+</section>
+<section id="leitura">
+  <h2>Guia de leitura</h2>
+  <p>Comece pela trajetória e explore a circulação regional em baixos e altos níveis. No módulo de Lorenz, consulte as séries de reservatórios e conversões, investigue os balanços e a estrutura vertical e, por fim, confira as verificações e limitações. Os gráficos permitem ampliar intervalos, inspecionar valores e exportar imagens.</p>
+</section>
+<section id="modulos">
+  <h2>Módulos de análise</h2>
+  <div class="modules"><article><h3><a href="analyses/sinotica.html">Evolução sinótica</a></h3><p>Como a circulação regional evoluiu em torno do Biguá?</p><dl class="states"><div><dt>Disponibilidade</dt><dd>ERA5 e WRF · provisório</dd></div><div><dt>Revisão científica</dt><dd>Ainda não revisado</dd></div><div><dt>Artigo</dt><dd>A decidir</dd></div></dl></article><article><h3><a href="analyses/01_lec.html">Ciclo de Energia de Lorenz</a></h3><p>Como a energia se redistribui ao longo da trajetória do Biguá?</p><dl class="states"><div><dt>Disponibilidade</dt><dd>Provisório</dd></div><div><dt>Revisão científica</dt><dd>Ainda não revisado</dd></div><div><dt>Artigo</dt><dd>A decidir</dd></div></dl></article></div>
+</section>
+<section id="dados">
+  <h2>Conjuntos de dados</h2>
+  <div class="table-wrap">
+    <table><thead><tr><th scope="col">Fonte</th><th scope="col">Papel no estudo</th><th scope="col">Disponibilidade no LEC</th></tr></thead>
+      <tbody><tr><th scope='row'>ERA5</th><td>Reanálise de referência</td><td>Provisório</td></tr><tr><th scope='row'>WRF</th><td>Simulação com grades aninhadas</td><td>Provisório</td></tr><tr><th scope='row'>MPAS-A</th><td>Simulação em malha variável. Entradas a confirmar</td><td>Pendente</td></tr><tr><th scope='row'>GFS-FNL</th><td>Análise global. Entradas a confirmar</td><td>Pendente</td></tr></tbody>
+    </table>
+  </div>
+  <p>A classificação das fases próprias da simulação WRF com CycloPhaser está pendente.</p>
+</section>
+<section id="creditos">
+  <h2>Créditos e licenças</h2>
+  <ul>
+    <li><strong>ERA5.</strong> Produtos derivados de dados modificados do Copernicus Climate Change Service (2024), produzidos pelo ECMWF. ERA5 em níveis de pressão, DOI 10.24381/cds.bd0915c6, CC BY 4.0. A Comissão Europeia e o ECMWF não são responsáveis pelo uso destes dados ou informações.</li>
+    <li><strong>Precipitação por satélite.</strong> GPM IMERG Final V07, NASA Goddard Earth Sciences Data and Information Services Center (GES DISC). Produto de origem GPM_3IMERGHH, DOI 10.5067/GPM/IMERG/3B-HH/07. O relatório exibe acumulados derivados. Aplicam-se as orientações de uso e citação de dados NASA Earthdata/EOSDIS.</li>
+    <li><strong>WRF e produtos do estudo.</strong> Simulação e derivados científicos do estudo Biguá, apresentados pelo Laboratório MASTER, IAG-USP. A autorização cobre a publicação deste relatório, com os ativos do projeto e a marca MASTER sujeitos aos direitos aplicáveis.</li>
+    <li><strong>Linha de costa.</strong> Natural Earth, escala 1:110 milhões, domínio público.</li>
+    <li><strong>Bibliotecas e escalas.</strong> Plotly.js 2.35.0 (<a href="assets/vendor/LICENSE">MIT</a>), KaTeX 0.16.38 e fontes distribuídas no pacote (<a href="assets/vendor/katex/LICENSE">MIT</a>) e Scientific Colour Maps 9.0.0, Fabio Crameri, DOI 10.5281/zenodo.24343380 (<a href="assets/vendor/scm9/LICENSE">MIT</a>).</li>
+  </ul>
+</section>
+
+      <nav class="pager" aria-label="Navegação entre páginas"><a href="analyses/sinotica.html">Próximo · Evolução sinótica</a></nav>
+    </main>
+  </div>
+  <footer class="container footer">
+    <span>Biguá · Laboratório MASTER, IAG-USP</span>
+    <a href="index.html#creditos">Créditos e licenças</a>
+    <a href="report_manifest.json">Manifesto de proveniência (JSON)</a>
+  </footer>
+</body>
+</html>

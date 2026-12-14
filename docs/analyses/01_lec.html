@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: blob:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ciclo de Energia de Lorenz | Biguá</title>
+  <link rel="stylesheet" href="../assets/report.css">
+  <script defer src="../assets/report.js"></script>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <script defer src="../assets/vendor/plotly.min.js"></script>
+<script defer src="../data/scm.js"></script>
+<script defer src="../assets/palettes.js"></script>
+<script defer src="../assets/charts.js"></script>
+<script defer src="../assets/coast.js"></script>
+<script defer src="../assets/time.js"></script>
+<script defer src="../assets/track.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/terms.js"></script>
+<script defer src="../data/lec.js"></script>
+<script defer src="../assets/families.js"></script>
+<script defer src="../assets/cycle.js"></script>
+<script defer src="../data/lec-comparison.js"></script>
+<script defer src="../assets/lec.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="institution">
+        <img src="../assets/master-logo.png" alt="Logo do laboratório MASTER" width="402" height="237">
+        <div><strong>MASTER · IAG-USP</strong><span>Meteorologia Aplicada a Sistemas de Tempo Regionais</span></div>
+      </div>
+      <a class="brand" href="../index.html">Relatório científico Biguá</a>
+    </div>
+  </header>
+  <div class="container page-grid">
+    <aside>
+      <nav aria-label="Índice do relatório">
+        <p class="nav-title">Índice</p>
+        <ul><li><a href="../index.html">Visão geral</a></li><li><a href="../analyses/sinotica.html">Evolução sinótica</a></li><li><span aria-current="page">Ciclo de Energia de Lorenz</span><ul id="section-links"></ul></li></ul>
+      </nav>
+    </aside>
+    <main id="conteudo" tabindex="-1">
+      <p class="note"><strong>Resultados preliminares, ainda não revisados cientificamente.</strong></p>
+      <p class="eyebrow">Análise 02 · Atlântico Sul</p>
+<h1>Ciclo de Energia de Lorenz</h1>
+<p class="intro">Como a energia se redistribui ao longo da trajetória do Biguá?</p>
+<dl class="states"><div><dt>Disponibilidade</dt><dd>Provisório</dd></div><div><dt>Revisão científica</dt><dd>Ainda não revisado</dd></div><div><dt>Artigo</dt><dd>A decidir</dd></div></dl>
+<p id="run-line" class="source"></p>
+<noscript>Ative o JavaScript do navegador para consultar as figuras e os valores da rodada.</noscript>
+
+<section id="metodo">
+  <h2>Dados e método</h2>
+  <p class="question">Que parcela da atmosfera é representada pelo balanço?</p>
+  <p>O LECTK calcula reservatórios e transferências de energia em uma área limitada, móvel e centrada na trajetória de referência. Cada resultado de coluna integra a camada de pressão efetivamente retida naquele horário. Os termos de fronteira representam trocas com o entorno pela superfície lateral e pelos limites de pressão.</p>
+  <div id="run-facts" class="table-wrap"></div>
+  <details>
+    <summary>Definições e equações do LECTK</summary>
+    <p>A média zonal [X] é feita entre as longitudes da caixa. A média de área ⟨X⟩ pondera a latitude por cos φ. O componente eddy X* = X − [X] é o desvio da média zonal local e pode incluir estruturas do ambiente. O desvio zonal da média da caixa é [X]″ = [X] − ⟨X⟩.</p>
+    <p>As integrais percorrem do topo à base da camada. A estabilidade estática σ = ⟨gT/cₚ − (pg/R) ∂T/∂p⟩ é calculada a cada nível a partir da temperatura e recebe o piso numérico padrão de 0,03 K² m⁻¹ na implementação. A pressão p entra em Pa. A integração e as médias espaciais são trapezoidais. As expressões de Ca e Ck são decompostas nos subtermos mostrados na seção de conversões.</p>
+    <p class="source">Referência metodológica fixada pelo manifesto da rodada. LECTK v2.1.0, <code>docs/source/math.rst</code>, <code>src/utils/output_spec.py</code> e <code>src/utils/thermodynamics.py</code>.</p>
+  </details>
+  <div class="note">
+    <h3>Seleção compartilhada</h3>
+    <div class="controls">
+      <label>Períodos das médias <select id="period-mode">
+        <option value="day">Dias UTC</option>
+        <option value="reference">Intervalos de referência do ERA5</option>
+        <option value="own" disabled>Fases próprias (WRF pendente)</option>
+      </select></label>
+      <label><input type="checkbox" id="independent-y"> Escalas verticais independentes nas séries</label>
+      <label>Início do intervalo <select id="start"></select></label>
+      <label>Fim do intervalo <select id="end"></select></label>
+      <label>Nível destacado <select id="pressure"></select></label>
+      <button type="button" id="reset">Janela completa</button>
+    </div>
+    <div id="dataset-visibility" class="controls" aria-label="Conjuntos nos gráficos energéticos"></div>
+    <p class="detail" id="selection" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="trajetoria">
+  <h2>Trajetória e ciclo de vida</h2>
+  <p class="question">Onde e em que fase o domínio móvel amostrou a atmosfera?</p>
+  <p class="detail">Os dois painéis usam a trajetória de referência do ERA5. As caixas mostram a seleção na grade de cada rodada.</p>
+  <div id="time-control"></div>
+  <div id="track-pair"></div>
+  <div id="phase-content">
+    <p id="phase-source" class="detail"></p>
+    <figure>
+      <div id="vorticity-plot" class="chart" aria-label="Vorticidade relativa original da trajetória"></div>
+      <figcaption>Vorticidade relativa a 850 hPa (s⁻¹) da coluna <code>min_max_zeta_850</code>. Valores mais negativos indicam maior intensidade ciclônica no Hemisfério Sul. A linha contínua indica ERA5 e a tracejada indica WRF. Os marcadores usam as fases próprias disponíveis.</figcaption>
+      <div id="vorticity-equation"></div>
+    </figure>
+    <div id="phase-table" class="table-wrap"></div>
+    <p id="phase-gaps" class="detail"></p>
+    <details>
+      <summary>Curvas filtradas e parâmetros das sessões manuais</summary>
+      <div id="phase-images"></div>
+      <div id="phase-params" class="table-wrap"></div>
+    </details>
+    <p class="detail">Início e fim são inclusivos nos horários discretos do CSV. O fundo representa as células de amostragem (meio passo em cada direção). Horários sem fase ficam sem cor. Sobreposição de limites impede a geração. Fases do ciclo de vida são categorias de intensidade. A classificação tropical, subtropical ou extratropical exige diagnóstico próprio.</p>
+  </div>
+</section>
+
+<section id="ciclo">
+  <h2>Diagramas de Lorenz</h2>
+  <p class="question">Como a transferência líquida de energia muda entre períodos?</p>
+  <div class="controls">
+    <label>Grandeza nas caixas <select id="cycle-box"><option value="energy">Energia armazenada</option><option value="rate">Tendência energética</option></select></label>
+  </div>
+  <p id="cycle-period" class="detail" aria-live="polite"></p>
+  <div class="cycle-grid" id="cycles"></div>
+  <p class="detail">A coluna esquerda contém a energia potencial disponível e a direita a energia cinética. A linha de cima é zonal e a de baixo é eddy. Setas internas mostram as conversões. Setas laterais mostram importação ou exportação nas fronteiras. Setas verticais externas mostram os resíduos das identidades. Azul indica sinal positivo e laranja sinal negativo, com a direção efetiva dada pela ponta e pelo sinal no rótulo. Gz, Ge, BΦZ e BΦE aparecem como diagnósticos sem seta própria para evitar somá-los aos resíduos.</p>
+  <p class="detail">Média aritmética dos horários observados no período, com passo regular. Os dias usam o intervalo de 00 UTC até a meia-noite seguinte, excluindo esta última. A cobertura informa horários presentes e esperados, sem extrapolação. As médias usam os períodos inteiros; o zoom e a janela de exibição da série não mudam a amostra.</p>
+  <details open><summary>Identidades representadas</summary><div id="cycle-equations"></div></details>
+  <details><summary>Valores dos diagramas em tabela</summary><div id="cycle-values" class="table-wrap"></div></details>
+</section>
+
+<section id="reservatorios" data-family>
+  <h2>Reservatórios energéticos</h2>
+  <p class="question">Quando atingem seus máximos e como se distribuem em pressão?</p>
+</section>
+
+<section id="conversoes" data-family>
+  <h2>Conversões energéticas</h2>
+  <p class="question">Em que sentido a energia se transfere e quais contribuições compõem cada conversão?</p>
+  <p class="detail">O LECTK v2.1.0 aplica +Ck à tendência de Kz e −Ck à de Ke, com Ck positivo para Ke → Kz. As equações (3) e (4) impressas no artigo do Akará exibem os sinais opostos ao toolkit, embora a explicação do sentido positivo no texto concorde com o código atual. Adotamos as identidades verificadas nas tabelas desta rodada. As expressões A–E correspondem a Ck₁–Ck₅ na ordem do código.</p>
+</section>
+
+<section id="geracao" data-family>
+  <h2>Geração de energia</h2>
+  <p class="question">Em que fases e níveis a geração diabática altera a energia potencial disponível?</p>
+</section>
+
+<section id="fronteiras" data-family>
+  <h2>Fluxos de fronteira e trabalho de pressão</h2>
+  <p class="question">Quando as fronteiras importam ou exportam energia, e como varia o trabalho de pressão?</p>
+</section>
+
+<section id="diagnosticos">
+  <h2>Diagnósticos complementares</h2>
+  <p class="question">O que os resíduos, as tendências e a continuidade permitem verificar?</p>
+  <details class="budget-details" id="budget-details">
+    <summary>Explorar tendências, resíduos e continuidade de massa</summary>
+  <div class="controls"><label>Reservatório <select id="budget"></select></label></div>
+  <figure>
+    <div id="budget-plot" class="chart" aria-label="Termos da identidade de balanço do reservatório"></div>
+    <figcaption>Termos na identidade do balanço com o sinal da contribuição para a tendência. O resíduo é obtido por diferença. Clique na legenda para ocultar ou mostrar termos.</figcaption>
+    <div id="budget-identity"></div>
+  </figure>
+  <details open>
+    <summary>Diagnósticos auxiliares do balanço</summary>
+    <p>Gz e Ge estimam a geração diabática a partir da equação termodinâmica. BΦZ e BΦE diagnosticam trabalho de pressão na fronteira. O trabalho de pressão do movimento vertical médio da caixa (C_overturning) e o desbalanço de continuidade (M) também são diagnósticos. Cada grandeza usa o próprio eixo no painel correspondente.</p>
+    <div class="controls"><label>Diagnóstico em W m⁻² <select id="aux-term"></select></label></div>
+    <figure>
+      <div id="aux-plot" class="chart" aria-label="Diagnóstico escolhido e desbalanço de continuidade"></div>
+      <figcaption>Diagnóstico auxiliar do reservatório e M em kg m⁻² s⁻¹, apresentados separadamente da identidade do balanço.</figcaption>
+      <div id="aux-equations"></div>
+    </figure>
+  </details>
+  <div class="note">
+    <h3>Por que examinar o primeiro horário?</h3>
+    <p>A derivada temporal acompanha as caixas sucessivas do LECTK. A rotina usa os horários efetivos, com diferenças centradas no interior em uma série regular e diferenças unilaterais nos extremos. RKz e RKe agregam trabalho de pressão na fronteira, dissipação, processos não resolvidos e erros numéricos. A coincidência de extremos é uma pista para investigar o balanço. A contribuição física de cada processo exige evidência independente.</p>
+    <p>O trabalho de pressão exportado pode ser inspecionado separadamente. Dz e De, estimativas independentes de dissipação cinética, não foram calculados nesta rodada. RGz e RGe agregam geração e erro de fechamento.</p>
+  </div>
+  </details>
+</section>
+
+<section id="validacao">
+  <h2>Síntese e validação</h2>
+  <p class="question">Quais resultados são sustentados pelas verificações disponíveis?</p>
+  <h3>Verificação computacional</h3>
+  <p>As verificações reproduzem operações documentadas pelo LECTK sobre os arquivos da rodada. O atendimento às tolerâncias verifica a consistência numérica das saídas. A revisão científica pelo responsável permanece pendente.</p>
+  <div id="verification" class="table-wrap"></div>
+  <details>
+    <summary>Erros por termo, tolerâncias e critérios</summary>
+    <div id="verification-errors" class="table-wrap"></div>
+    <p class="detail">Diferenças absolutas sempre nas unidades nativas do termo. A integração em Pa é trapezoidal e aplica o fator de coluna dos metadados. M tem tratamento especial: a parte vertical da coluna usa a diferença de ω nos limites e precisaria desses valores para uma reprodução independente. A comparação de subtermos usa soma ou produto por nível, conforme a conversão.</p>
+  </details>
+  <h3>Limitações científicas</h3>
+  <ul>
+    <li>A trajetória, a caixa solicitada, os horários e a camada são comuns. Cada modelo amostra a caixa na própria grade. A revisão científica considera a diferença de resolução, o tratamento dos baixos níveis e a magnitude dos resíduos.</li>
+    <li>Os insumos carecem de pressão de superfície. A regra original do WRF para níveis abaixo do terreno segue por confirmar.</li>
+
+    <li>As médias são descritivas, condicionadas à trajetória e à janela da rodada. A variação temporal dentro de cada fase não quantifica, por si só, incerteza da média.</li>
+  </ul>
+  <p class="source">Os hashes das tabelas de origem, do insumo atmosférico e dos produtos do relatório estão no <a href="../report_manifest.json">manifesto</a>.</p>
+</section>
+
+      <nav class="pager" aria-label="Navegação entre páginas"><a href="../analyses/sinotica.html">Anterior · Evolução sinótica</a></nav>
+    </main>
+  </div>
+  <footer class="container footer">
+    <span>Biguá · Laboratório MASTER, IAG-USP</span>
+    <a href="../index.html#creditos">Créditos e licenças</a>
+    <a href="../report_manifest.json">Manifesto de proveniência (JSON)</a>
+  </footer>
+</body>
+</html>

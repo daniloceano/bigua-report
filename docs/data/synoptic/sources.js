@@ -1,0 +1,1 @@
+window.BIGUA_MAP_SOURCES = [{index: window.BIGUA_SYNOPTIC, track: window.BIGUA_TRACK, directory: "data/synoptic"},{index: window.BIGUA_SYNOPTIC_WRF, track: window.BIGUA_TRACK_WRF, directory: "data/synoptic/wrf"}];

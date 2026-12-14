@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: blob:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Evolução sinótica | Biguá</title>
+  <link rel="stylesheet" href="../assets/report.css">
+  <script defer src="../assets/report.js"></script>
+  
+  <script defer src="../assets/vendor/plotly.min.js"></script>
+<script defer src="../data/scm.js"></script>
+<script defer src="../assets/palettes.js"></script>
+<script defer src="../assets/charts.js"></script>
+<script defer src="../assets/coast.js"></script>
+<script defer src="../assets/time.js"></script>
+<script defer src="../assets/track.js"></script>
+<script defer src="../data/synoptic/index.js"></script>
+<script defer src="../data/synoptic/track.js"></script>
+<script defer src="../data/synoptic/wrf/index.js"></script>
+<script defer src="../data/synoptic/wrf/track.js"></script>
+<script defer src="../data/synoptic/sources.js"></script>
+<script defer src="../data/precipitation/index.js"></script>
+<script defer src="../assets/synoptic.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="institution">
+        <img src="../assets/master-logo.png" alt="Logo do laboratório MASTER" width="402" height="237">
+        <div><strong>MASTER · IAG-USP</strong><span>Meteorologia Aplicada a Sistemas de Tempo Regionais</span></div>
+      </div>
+      <a class="brand" href="../index.html">Relatório científico Biguá</a>
+    </div>
+  </header>
+  <div class="container page-grid">
+    <aside>
+      <nav aria-label="Índice do relatório">
+        <p class="nav-title">Índice</p>
+        <ul><li><a href="../index.html">Visão geral</a></li><li><span aria-current="page">Evolução sinótica</span><ul id="section-links"></ul></li><li><a href="../analyses/01_lec.html">Ciclo de Energia de Lorenz</a></li></ul>
+      </nav>
+    </aside>
+    <main id="conteudo" tabindex="-1">
+      <p class="note"><strong>Resultados preliminares, ainda não revisados cientificamente.</strong></p>
+      <p class="eyebrow">Análise 01 · Atlântico Sul</p>
+<h1>Evolução sinótica</h1>
+<p class="intro">Como a circulação regional evoluiu em torno do Biguá?</p>
+<dl class="states"><div><dt>Disponibilidade</dt><dd>ERA5 e WRF · provisório</dd></div><div><dt>Revisão científica</dt><dd>Ainda não revisado</dd></div><div><dt>Artigo</dt><dd>A decidir</dd></div></dl>
+<noscript>Ative o JavaScript do navegador para explorar as cartas sinóticas.</noscript>
+
+<div class="synoptic-explorer">
+  <div id="time-control"></div>
+  <section id="trajetoria">
+    <h2>Trajetória e ciclo de vida</h2>
+    <p class="question">Onde estava o centro do ciclone em cada fase?</p>
+    <p class="detail">Trajetória de referência do ERA5 em ambos os painéis. Cada caixa corresponde à grade da respectiva rodada do LEC.</p>
+    <div id="track-pair"></div>
+  </section>
+
+  <section id="circulacao" aria-busy="true">
+    <h2>Circulação em baixos e altos níveis</h2>
+    <p class="question">Como o vento e a altura geopotencial se organizam ao redor do ciclone?</p>
+    <div class="controls synoptic-options">
+      <label>Baixos níveis <select id="level-low"></select></label>
+      <label>Altos níveis <select id="level-high"></select></label>
+      <label><input type="checkbox" id="show-vectors" checked> Vetores de vento</label>
+      <label><input type="checkbox" id="show-height" checked> Contornos de HGT</label>
+      <label><input type="checkbox" id="show-track" checked> Trajetória</label>
+      <label><input type="checkbox" id="show-box" checked> Caixa móvel do LEC</label>
+      <label><input type="checkbox" id="show-center" checked> Centro do ciclone</label>
+      <label>Zoom dos mapas
+        <select id="map-zoom">
+          <option value="1">Domínio completo</option><option value="1.5">1,5×</option>
+          <option value="2">2×</option><option value="3">3×</option>
+        </select>
+      </label>
+    </div>
+    <p id="synoptic-status" class="detail" role="status"></p>
+    <div id="synoptic-grid" class="synoptic-grid"></div>
+    <template id="synoptic-panel">
+      <figure class="synoptic-panel">
+        <div class="synoptic-panel-head"><h3></h3></div>
+        <p class="map-time detail"></p>
+        <canvas role="img"></canvas>
+        <div class="map-scale" aria-label="Escala de magnitude do vento"></div>
+        <p class="map-values detail"></p>
+        <figcaption></figcaption>
+      </figure>
+    </template>
+    <ul class="map-key detail" aria-label="Convenções dos mapas">
+      <li><span class="map-cross">✚</span> Centro do ciclone</li>
+      <li><span class="map-line"></span> Trajetória</li>
+      <li><span class="map-box"></span> Limites da grade selecionada pelo LEC</li>
+    </ul>
+  </section>
+  <section id="precipitacao" aria-busy="true">
+    <h2>Precipitação</h2>
+    <p class="question">Como a precipitação se distribuiu espacialmente e evoluiu durante o ciclo de vida do Biguá?</p>
+    <div class="controls synoptic-options">
+      <label>Acumulação
+        <select id="rain-mode">
+          <option value="3h">3 horas</option>
+          <option value="24h">24 horas · último dia UTC completo</option>
+          <option value="total">Total do evento</option>
+        </select>
+      </label>
+      <label>Zoom dos mapas <select id="rain-zoom"></select></label>
+    </div>
+    <p id="rain-period" class="detail" role="status"></p>
+    <div id="rain-grid" class="synoptic-grid"></div>
+    <ul class="map-key detail" aria-label="Convenções de precipitação">
+      <li><span class="rain-swatch rain-dry"></span> 0 mm</li>
+      <li><span class="rain-swatch rain-positive"></span> Acumulado positivo</li>
+      <li><span class="rain-swatch rain-missing"></span> Sem dados</li>
+    </ul>
+    <p class="detail">IMERG é uma estimativa multissatélite, sujeita a incerteza sobre o oceano e em chuva intensa. As diferenças em relação ao WRF também dependem do método de estimativa e da simulação. A cor usa raiz quadrada para realçar acumulados menores. A legenda e a leitura do cursor continuam em mm. Os mapas usam nós nativos. O WRF é exibido a cada oito pontos da grade, com inclusão da borda, após o cálculo na grade completa.</p>
+    <p class="detail">As três horas terminam no horário da barra. O modo de 24 horas mostra o último intervalo fixo completo de 00 a 00 UTC. A amostra parcial de 18/12 tem 12 horas e integra o total do evento. A janela do total é maior que a janela da barra do LEC.</p>
+    <p class="source"><a href="../data/precipitation/manifest.json">Manifesto de precipitação e verificações</a></p>
+  </section>
+</div>
+
+<section id="metodo">
+  <h2>Dados e método</h2>
+  <p class="question">O que os mapas representam e quais são seus limites?</p>
+  <p>As cartas compartilham a extensão regional do ERA5 e os mesmos horários UTC. O ERA5 usa a grade original. O WRF usa uma seleção de nós nativos, em geral a cada oito pontos, com margem para cobrir a mesma janela. A visualização usa o nó mais próximo. A projeção equiretangular usa o paralelo central do domínio. A linha de costa é da Natural Earth, 1:110 milhões. A cor de cada trajetória indica as fases próprias disponíveis. Os pontos do WRF permanecem neutros enquanto a classificação com CycloPhaser está pendente.</p>
+  <p>A magnitude do vento é √(u² + v²), em m s⁻¹. Os vetores indicam para onde sopra o vento. A densidade dos vetores é ajustada apenas no desenho. A altura geopotencial (HGT) vem em metros no WRF. No ERA5 é o geopotencial dividido por 9,80665 m s⁻². Os contornos usam os mesmos valores em metros nos dois conjuntos. A escala de vento por nível é fixa e abrange ambos os conjuntos.</p>
+  <p>Os produtos de entrada não incluem pressão de superfície. Os pontos abaixo do terreno não podem ser identificados e podem aparecer nas cartas de baixos níveis, especialmente em 1000 hPa. A HGT dessa superfície isobárica é expressa em metros. A associação entre um máximo de vento em altos níveis e a intensificação do ciclone exige outros diagnósticos.</p>
+  <p class="source">Referências · Cartas sinóticas do Akará, figuras 5, 6 e 11–14 (doi:10.1007/s00382-026-08062-x). Scientific Colour Maps 9.0.0, Fabio Crameri (doi:10.5281/zenodo.24343380).</p>
+</section>
+
+      <nav class="pager" aria-label="Navegação entre páginas"><a href="../index.html">Anterior · Biguá no Atlântico Sul</a><a href="../analyses/01_lec.html">Próximo · Ciclo de Energia de Lorenz</a></nav>
+    </main>
+  </div>
+  <footer class="container footer">
+    <span>Biguá · Laboratório MASTER, IAG-USP</span>
+    <a href="../index.html#creditos">Créditos e licenças</a>
+    <a href="../report_manifest.json">Manifesto de proveniência (JSON)</a>
+  </footer>
+</body>
+</html>
