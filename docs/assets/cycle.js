@@ -6,7 +6,7 @@ window.BiguaCycle = (() => {
   const T = BiguaTerms;
   const energy = ["Az", "Ae", "Kz", "Ke"];
   // Conversions connect the inner boxes. B crosses the sides and R enters vertically.
-  const nodes = {Az: [.25, .73], Kz: [.75, .73], Ae: [.25, .27], Ke: [.75, .27]};
+  const nodes = {Az: [.31, .73], Kz: [.69, .73], Ae: [.31, .27], Ke: [.69, .27]};
   const boundary = {Az: "BAz", Ae: "BAe", Kz: "BKz", Ke: "BKe"};
   const auxiliary = {Az: "Gz", Ae: "Ge", Kz: "BΦZ", Ke: "BΦE"};
   const sign = (v, digits = 3) => (v > 0 ? "+" : "") + C.fmt(v, digits);
@@ -18,17 +18,17 @@ window.BiguaCycle = (() => {
       if (y === yy) {
         const margin = .10;
         return {term, from: [x + Math.sign(xx - x) * margin, y], to: [xx - Math.sign(xx - x) * margin, yy],
-          text: [.5, y + .085]};
+          text: [.5, y + .15]};
       }
       const verticalSign = Math.sign(yy - y);
       return {term, from: [x, y + verticalSign * .12], to: [xx, yy - verticalSign * .12],
-        text: [x < .5 ? x + .11 : x - .11, .50]};
+        text: [x < .5 ? x - .02 : x + .02, .50], anchor: x < .5 ? "right" : "left"};
     });
     for (const box of energy) {
       const [x, y] = nodes[box];
       const left = x < .5;
       const upper = y > .5;
-      const outside = left ? .01 : .99;
+      const outside = left ? .04 : .96;
       const near = x + (left ? -.095 : .095);
       transfers.push({term: boundary[box], from: [outside, y], to: [near, y],
         text: [left ? .015 : .985, y + .145], anchor: left ? "left" : "right"});

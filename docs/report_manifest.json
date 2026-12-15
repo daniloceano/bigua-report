@@ -1,9 +1,9 @@
 {
   "report": "bigua",
   "schema": 1,
-  "code_commit": "88f1572e8153b123a9665c1dea3e24288b073540",
+  "code_commit": "202c7e24e266aba7f844b5d2d213e0f75750fad5",
   "tracked_worktree_dirty": false,
-  "generated_utc": "2026-12-15T15:21:27.890340+00:00",
+  "generated_utc": "2026-12-15T15:59:36.728542+00:00",
   "modules": [
     {
       "id": "synoptic",
@@ -1110,8 +1110,8 @@
       "bytes": 1711
     },
     "assets/cycle.js": {
-      "sha256": "b687916b8de645fdbe55094c5a8597fb7ea9f14a7a5eb543ad418399ef63eecd",
-      "bytes": 7240
+      "sha256": "a972394d484f875ea23df02ac941d25da0f2e642d3a6fa150996d24dc1b60697",
+      "bytes": 7274
     },
     "assets/families.js": {
       "sha256": "93a7f6b9ba93d4da71b06688edeb34ab7e50e6b045dc1b0ea684f2d23d7caa31",
