@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: blob:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Estrutura térmica do ciclone | Biguá</title>
+  <link rel="stylesheet" href="../assets/report.css">
+  <script defer src="../assets/report.js"></script>
+  
+  <script defer src="../assets/vendor/plotly.min.js"></script>
+<script defer src="../data/scm.js"></script>
+<script defer src="../assets/palettes.js"></script>
+<script defer src="../assets/charts.js"></script>
+<script defer src="../assets/coast.js"></script>
+<script defer src="../assets/time.js"></script>
+<script defer src="../assets/track.js"></script>
+<script defer src="../data/lec.js"></script>
+<script defer src="../data/thermal/index.js"></script>
+<script defer src="../assets/thermal.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="institution">
+        <img src="../assets/master-logo.png" alt="Logo do laboratório MASTER" width="402" height="237">
+        <div><strong>MASTER · IAG-USP</strong><span>Meteorologia Aplicada a Sistemas de Tempo Regionais</span></div>
+      </div>
+      <a class="brand" href="../index.html">Relatório científico Biguá</a>
+    </div>
+  </header>
+  <div class="container page-grid">
+    <aside>
+      <nav aria-label="Índice do relatório">
+        <p class="nav-title">Índice</p>
+        <ul><li><a href="../index.html">Visão geral</a></li><li><a href="../analyses/sinotica.html">Evolução sinótica</a></li><li><a href="../analyses/01_lec.html">Ciclo de Energia de Lorenz</a></li><li><span aria-current="page">Estrutura térmica do ciclone</span><ul id="section-links"></ul></li></ul>
+      </nav>
+    </aside>
+    <main id="conteudo" tabindex="-1">
+      <p class="note"><strong>Resultados preliminares, ainda não revisados cientificamente.</strong></p>
+      <p class="eyebrow">Análise 03 · Atlântico Sul</p>
+<h1>Estrutura térmica do ciclone</h1>
+<p class="intro">Como a estrutura térmica do Biguá evoluiu durante seu ciclo de vida, e quais diferenças existem entre ERA5 e WRF?</p>
+<dl class="states"><div><dt>Disponibilidade</dt><dd>ERA5 e WRF · provisório</dd></div><div><dt>Revisão científica</dt><dd>Ainda não revisado</dd></div><div><dt>Artigo</dt><dd>A decidir</dd></div></dl>
+<noscript>Ative o JavaScript para explorar os diagnósticos.</noscript>
+<div id="time-control"></div>
+
+<section id="cps">
+  <h2>Espaço de fases do ciclone</h2>
+  <p class="question">Como a assimetria e a estrutura dos núcleos inferior e superior variaram?</p>
+  <p id="thermal-current" class="detail" role="status"></p>
+  <div id="thermal-legend" class="controls" aria-label="Fases do ciclo de vida"></div>
+  <h3>Assimetria e vento térmico inferior</h3>
+  <div class="compare-grid">
+    <figure><h4>ERA5</h4><div id="cps-b-0" class="chart"></div></figure>
+    <figure><h4>WRF</h4><div id="cps-b-1" class="chart"></div></figure>
+  </div>
+  <h3>Vento térmico nas duas camadas</h3>
+  <div class="compare-grid">
+    <figure><h4>ERA5</h4><div id="cps-u-0" class="chart"></div></figure>
+    <figure><h4>WRF</h4><div id="cps-u-1" class="chart"></div></figure>
+  </div>
+  <p class="detail">Triângulo vazado marca o primeiro ponto disponível e quadrado vazado o último. O círculo preto destaca o horário selecionado. Datas em UTC aparecem ao apontar ou tocar nos marcadores. A linha liga horários consecutivos com dados.</p>
+  <div class="compare-grid">
+    <div id="cps-series-B" class="chart"></div>
+    <div id="cps-series-VTL" class="chart"></div>
+    <div id="cps-series-VTU" class="chart"></div>
+  </div>
+  <h3>Definições e sinais</h3>
+  <p><strong>B (m)</strong> = −(⟨Z<sub>600</sub> − Z<sub>900</sub>⟩<sub>direita</sub> − ⟨Z<sub>600</sub> − Z<sub>900</sub>⟩<sub>esquerda</sub>).
+  A média é ponderada pela área das células em cada semicírculo relativo ao movimento. O fator −1 corresponde ao Hemisfério Sul. O eixo de divisão fica fora das duas médias.</p>
+  <p><strong>−V<sub>T</sub><sup>L</sup> e −V<sub>T</sub><sup>U</sup> (m)</strong> são as inclinações da regressão linear de Z<sub>máx</sub> − Z<sub>mín</sub> contra ln(p/hPa),
+  usando níveis a cada 50 hPa nas camadas 900–600 e 600–300 hPa, com os extremos inclusos. O sinal positivo indica assinatura de núcleo quente na camada, o negativo indica núcleo frio.
+  As linhas em B = ±10 m orientam a leitura da magnitude da assimetria e a região próxima de zero indica maior simetria. Os limiares servem como referências estruturais. Hart (2003), <em>Monthly Weather Review</em>, 131, 585–616.</p>
+  <p>As cores indicam etapas temporais do ciclo de vida identificadas pelo CycloPhaser em cada conjunto. As coordenadas do CPS descrevem a estrutura térmica no mesmo horário.</p>
+  <p id="thermal-coverage"></p>
+  <p>O sinal do vento térmico inferior coincide nos 20 horários disponíveis. Às 03 UTC de 15/12,
+  o parâmetro superior é −73 m no ERA5 e +28 m no WRF. No mesmo horário, o contraste em 300 hPa
+  é positivo nas duas fontes. As duas medidas usam suportes diferentes: a regressão cobre toda a camada
+  de 600–300 hPa e o contraste compara o núcleo com o anel ambiental em um nível.</p>
+  <details><summary>Valores, cobertura e comparação de amostragem</summary>
+    <p id="thermal-sampling"></p>
+    <div id="thermal-table" class="table-wrap"></div>
+    <p><a href="../data/thermal/cps.csv">CPS em CSV</a> · <a href="../data/thermal/manifest.json">Proveniência</a> · <a href="../data/thermal/checks.json">Verificações</a></p>
+  </details>
+</section>
+
+<section id="espessura">
+  <h2>Espessura atmosférica</h2>
+  <p class="question">Como a distribuição da espessura se organiza em torno do centro e do movimento?</p>
+  <div class="controls"><label>Camada <select id="thickness-layer">
+    <option value="0">900–600 hPa</option><option value="1">600–300 hPa</option>
+  </select></label></div>
+  <div class="compare-grid">
+    <figure><h3>ERA5</h3><div id="thermal-map-0" class="chart"></div><figcaption id="thermal-map-status-0"></figcaption></figure>
+    <figure><h3>WRF</h3><div id="thermal-map-1" class="chart"></div><figcaption id="thermal-map-status-1"></figcaption></figure>
+  </div>
+  <p>A espessura é Z<sub>topo</sub> − Z<sub>base</sub> em metros. O círculo geodésico tem 500 km de raio.
+  A seta indica a direção e o eixo tracejado divide os semicírculos. A escala de cor é comum por camada para todos os horários.
+  O mapa do WRF exibe uma seleção dos nós nativos. Os cálculos usam todos os nós dentro do círculo.</p>
+</section>
+
+<section id="temperatura">
+  <h2>Evolução vertical da temperatura</h2>
+  <p class="question">Em que níveis o núcleo estava mais quente ou mais frio que o ambiente próximo?</p>
+  <div class="compare-grid">
+    <figure><h3>ERA5</h3><div id="thermal-section-0" class="chart"></div></figure>
+    <figure><h3>WRF</h3><div id="thermal-section-1" class="chart"></div></figure>
+  </div>
+  <p><strong>ΔT(p,t) (K)</strong> = ⟨T⟩<sub>r ≤ 150 km</sub> − ⟨T⟩<sub>250 ≤ r ≤ 500 km</sub>, no mesmo nível, horário e conjunto.
+  As médias usam as áreas das células da grade nativa. O contraste ambiental móvel adapta a comparação núcleo–entorno do Akará à extensão dos dados disponíveis.
+  Valores positivos indicam núcleo mais quente que o entorno contemporâneo. de Souza et al. (2026), Fig. 3, DOI 10.1007/s00382-026-08062-x.</p>
+</section>
+
+<section id="perfis">
+  <h2>Perfis de anomalia térmica</h2>
+  <p class="question">Que estrutura vertical se mantém na média de cada etapa?</p>
+  <div class="controls">
+    <label>Comparação <select id="thermal-period">
+      <option value="time">Horário selecionado</option>
+      <option value="reference">Intervalos comuns do ERA5</option>
+      <option value="own">Fases próprias de cada conjunto</option>
+    </select></label>
+    <label id="thermal-select-label-0" hidden><span></span> <select id="thermal-select-0"></select></label>
+    <label id="thermal-select-label-1" hidden>WRF <select id="thermal-select-1"></select></label>
+  </div>
+  <div id="thermal-profile" class="chart"></div>
+  <div id="thermal-profile-table" class="table-wrap"></div>
+  <p>A média por fase usa os horários de 3 h com valores disponíveis em cada nível, incluindo os limites dos períodos.
+  A tabela registra a cobertura. Na comparação por fases próprias, cada seleção usa a sequência e os horários de seu conjunto. <a href="../data/thermal/temperature.csv">Temperatura em CSV</a></p>
+</section>
+
+<section id="limites">
+  <h2>Dados, cobertura e interpretação</h2>
+  <p>Os cálculos usam os campos regionais nativos e o centro comum da trajetória de referência. A altura geopotencial do ERA5 é Φ/9,80665 m s⁻²,
+  com Φ em m² s⁻². O WRF já fornece altura geopotencial em metros. A direção no interior da trajetória vem da diferença dos vetores geodésicos locais para os pontos vizinhos.
+  Nas pontas usa-se o segmento disponível. Deslocamentos menores que 10 km deixam B indefinido. Os dois ventos térmicos independem da direção.</p>
+  <p>Os horários com círculo incompleto, ou com campos inválidos no suporte de cada cálculo, ficam sem valor para o diagnóstico afetado.
+  A visualização dos campos de espessura mantém o limite real de cada grade. A pressão de superfície não está disponível nas fontes verificadas, portanto valores isobáricos
+  extrapolados sob o terreno podem afetar as camadas baixas, as médias e os extremos. A comparação na trajetória comum também depende da posição do vórtice em relação ao centro de referência,
+  dos campos de cada conjunto e da amostragem espacial. Uma classificação do tipo de ciclone exige evidências atmosféricas adicionais.</p>
+</section>
+
+      <nav class="pager" aria-label="Navegação entre páginas"><a href="../analyses/01_lec.html">Anterior · Ciclo de Energia de Lorenz</a></nav>
+    </main>
+  </div>
+  <footer class="container footer">
+    <span>Biguá · Laboratório MASTER, IAG-USP</span>
+    <a href="../index.html#creditos">Créditos e licenças</a>
+    <a href="../report_manifest.json">Manifesto de proveniência (JSON)</a>
+  </footer>
+</body>
+</html>

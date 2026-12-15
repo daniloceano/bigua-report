@@ -1,0 +1,14 @@
+{
+  "ERA5": {
+    "B": 19,
+    "VTL": 20,
+    "VTU": 20,
+    "complete_disks": 20
+  },
+  "WRF": {
+    "B": 19,
+    "VTL": 20,
+    "VTU": 20,
+    "complete_disks": 20
+  }
+}

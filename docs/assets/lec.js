@@ -69,7 +69,8 @@
       image.className = "source-figure";
       image.src = phase.figure;
       image.alt = "Curvas original e filtrada · " + item.reference.dataset;
-      caption.textContent = item.reference.dataset + " · exportação original da sessão manual";
+      caption.textContent = item.reference.dataset + (phase.reference.cyclophaser.selection ?
+        " · configuração padrão do CycloPhaser (teste 01)" : " · exportação original da sessão manual");
       figure.append(image, caption);
       return figure;
     }));

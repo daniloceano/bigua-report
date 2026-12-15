@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "status": "computed_checked",
+  "id": "bigua-202412-era5-wrf-thermal01",
+  "code_commit": "2fa5df875c9ee963cb5476e474455005d26f7499",
+  "started_utc": "2026-12-15T13:01:42.205697+00:00",
+  "completed_utc": "2026-12-15T13:02:24.477712+00:00",
+  "command": [
+    "python",
+    "scripts/report/thermal_data.py",
+    "--output",
+    "results/thermal/bigua-202412-era5-wrf-thermal01"
+  ],
+  "python": "3.12.12",
+  "platform": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "xarray": "2026.12.0",
+    "netCDF4": "1.7.5.1.post1",
+    "pyproj": "3.8.0"
+  },
+  "inputs": {
+    "data/raw/ERA5/ERA5_d02_bigua_LCT.nc": {
+      "sha256": "0b43a266baf2d97993dcf8621f345a6c8a81be5941e014c1808694bdf01691a0",
+      "bytes": 1261667328
+    },
+    "results/inputs/WRF/comparison01/wrf_lec.nc": {
+      "sha256": "e3849bbcf063c7bc5b5e564e84309e98cbdd107f2473139fc68ecab27ca35a23",
+      "bytes": 8290976205
+    },
+    "data/bigua_track_track_ERA.csv": {
+      "sha256": "20d986d2c007a2be0bb01bc91779e3c9f8be0e88ecc7e55cd47d97fd1b536bf8",
+      "bytes": 2397
+    }
+  },
+  "source_track": "ERA5 reference used by both LEC runs",
+  "settings": {
+    "geodesy": "WGS84",
+    "radius_m": 500000,
+    "core_radius_m": 150000,
+    "environment_inner_radius_m": 250000,
+    "minimum_track_displacement_m": 10000,
+    "gravity_m_s2": 9.80665,
+    "hemisphere_factor": -1,
+    "area": "spherical native cell bounds",
+    "interval_hours": 3,
+    "pressure_hPa": [
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600,
+      650,
+      700,
+      750,
+      775,
+      800,
+      825,
+      850,
+      875,
+      900,
+      925,
+      950,
+      975,
+      1000
+    ],
+    "cps_hPa": [
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600,
+      650,
+      700,
+      750,
+      800,
+      850,
+      900
+    ],
+    "time_utc": [
+      "2024-12-13T12:00:00Z",
+      "2024-12-16T12:00:00Z"
+    ]
+  },
+  "warnings": [
+    "Missing coverage produces null; no extrapolation.",
+    "Surface pressure unavailable. Possible below-ground source values retained.",
+    "WRF extrema and ERA5 extrema sample different native grids.",
+    "Local annular temperature reference is an adaptation of the Akará environmental comparison."
+  ],
+  "checks": {
+    "ERA5": {
+      "B": 19,
+      "VTL": 20,
+      "VTU": 20,
+      "complete_disks": 20
+    },
+    "WRF": {
+      "B": 19,
+      "VTL": 20,
+      "VTU": 20,
+      "complete_disks": 20
+    }
+  },
+  "idealized": [
+    "weighted semicircle sign and motion reversal",
+    "stationary and endpoint motion",
+    "warm and cold idealized regressions",
+    "symmetric thickness",
+    "environmental temperature",
+    "partial-disk rejection",
+    "geopotential conversion"
+  ],
+  "outputs": {
+    "checks.json": {
+      "sha256": "160cde1a01c96f5a7b2d42f7e35ac5d82dcf5d572e8004106ea8ebf410132e7e",
+      "bytes": 172
+    },
+    "cps.csv": {
+      "sha256": "b6bad197ae180cfafec60ee7cfb3f8a800e68ce0bb579e5fdab5b75f48075cc6",
+      "bytes": 5696
+    },
+    "temperature.csv": {
+      "sha256": "23504b1d96edda6e7cd1a83649f8c799851a8c600ce894bf3032fa59e80ecc21",
+      "bytes": 91613
+    },
+    "thermal.json": {
+      "sha256": "0355e974a33326e0cc87f2a04c9526178b50c3a6265d999aa18b2bbaea509c7d",
+      "bytes": 7237403
+    }
+  }
+}

@@ -10,8 +10,10 @@ window.BiguaTime = (() => {
   const periodName = (item, mode) => mode === "day" ? item.id.split("-").reverse().join("/") : phaseName(item);
   const coverage = (item) => item.n + "/" + item.expected + " · " +
     (item.n ? BiguaCharts.shortTime(item.first) + " a " + BiguaCharts.shortTime(item.last) + " UTC" : "sem observações");
-  const phaseAt = (run, index) =>
-    run.phases?.byPhase.find((p) => p.id === run.phases.labels[index]) || unknown;
+  const phaseAt = (run, index) => {
+    const classification = own(run);
+    return classification?.byPhase.find((p) => p.id === classification.labels[index]) || unknown;
+  };
 
   function background(run) {
     const count = run.time.length;

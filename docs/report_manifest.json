@@ -1,9 +1,9 @@
 {
   "report": "bigua",
   "schema": 1,
-  "code_commit": "0e627f2e0fa396653ffc1793b253f26d563557fe",
+  "code_commit": "b4c4ca33f27ba2dc1ddd4848d536d24a503e626d",
   "tracked_worktree_dirty": false,
-  "generated_utc": "2026-12-14T21:35:43.338019+00:00",
+  "generated_utc": "2026-12-15T13:07:28.620186+00:00",
   "modules": [
     {
       "id": "synoptic",
@@ -73,6 +73,10 @@
           "run": "results/LEC/WRF/bigua-202412-wrf-provisional01",
           "diagnostics": "figures/exploratory/WRF/bigua-202412-wrf-provisional01/diagnostics.json",
           "phase_source": "ERA5",
+          "own_phases": {
+            "archive": "results/Cyclophaser/WRF/bigua-202412-wrf-default01",
+            "track": "results/Cyclophaser/WRF/bigua-202412-wrf-input01/bigua_track_WRF_cyclophaser.csv"
+          },
           "input_preparation": "results/inputs/WRF/comparison01/manifest.json"
         },
         {
@@ -86,6 +90,17 @@
           "availability": "Pendente"
         }
       ]
+    },
+    {
+      "id": "thermal",
+      "file": "analyses/03_termica.html",
+      "template": "thermal.html",
+      "title": "Estrutura térmica do ciclone",
+      "question": "Como a estrutura térmica do Biguá evoluiu durante seu ciclo de vida, e quais diferenças existem entre ERA5 e WRF?",
+      "availability": "ERA5 e WRF · provisório",
+      "review": "Ainda não revisado",
+      "article": "A decidir",
+      "products": "results/thermal/bigua-202412-era5-wrf-thermal01"
     }
   ],
   "runs": [
@@ -773,6 +788,60 @@
           "bytes": 6144
         }
       },
+      "own_cyclophaser": {
+        "id": "bigua-202412-wrf-default01",
+        "dataset": "WRF",
+        "status": "owner_selected_exploratory_configuration",
+        "cyclophaser": {
+          "timestamp": "2026-12-15T12:23:07.108827+00:00",
+          "cyclophaser_version": "2.1.3",
+          "cyclophaser_commit": "b1c2df79422bea82388362be63d6998b51d5bc21",
+          "cyclones_used": [
+            "bigua_track_WRF_cyclophaser"
+          ],
+          "selection": {
+            "configuration": "01",
+            "selected_by": "Danilo Couto de Souza",
+            "selected_on": "2026-12-15",
+            "exploratory_run": "bigua-202412-wrf-cyclophaser-sensitivity01",
+            "exploratory_manifest_sha256": "cc2953b2a9d9ec55ac2b8995fa113e4399c2e3d1f76ea6f3dc1c815768a3d6a2"
+          }
+        },
+        "files": {
+          "bigua_track_WRF_cyclophaser_periods.csv": {
+            "sha256": "297b130d4565934800d7bd4916c8b6871160a44334316ae14a4b577338c45af3",
+            "bytes": 213
+          },
+          "bigua_track_WRF_cyclophaser_periods.png": {
+            "sha256": "260a99a406a5f6bf60d7a4b450ea5706f9ecf1365f145da6097fdb948999ec04",
+            "bytes": 247391
+          },
+          "parameters.yaml": {
+            "sha256": "74a35a90f7b81bb7e1366cb5ebe3a769ccb12308283468b5c6abe44127a5c82e",
+            "bytes": 1450
+          }
+        },
+        "track": {
+          "path": "results/Cyclophaser/WRF/bigua-202412-wrf-input01/bigua_track_WRF_cyclophaser.csv",
+          "sha256": "f09595c7d81b05c5efdf0b619cc6729c87b1649118f69c268c60d9f37f5df014",
+          "bytes": 2495
+        },
+        "period_count": 4,
+        "track_times": 25,
+        "timestamps": "UTC",
+        "bounds": "inclusive on the sampled track",
+        "processed_vorticity": "archived as series.csv",
+        "selected_products": {
+          "series.csv": {
+            "sha256": "50f42d90cc7dd57ffbdb42077a19d408be5f5de879f0b29e19f28ae96152b56a",
+            "bytes": 5384
+          },
+          "diagnostics.json": {
+            "sha256": "a27ba02f97aca8d33730ee1eee0a907a37e0100204c92449cd1ace397006ca43",
+            "bytes": 673
+          }
+        }
+      },
       "cyclophaser": {
         "reference": {
           "id": "bigua-202412-era5-manual01",
@@ -947,6 +1016,23 @@
       "code_commit": "b532c0426fc581160e63b6d6c7143b058ebf5f09"
     }
   },
+  "thermal": {
+    "manifest": "data/thermal/manifest.json",
+    "checks": {
+      "ERA5": {
+        "B": 19,
+        "VTL": 20,
+        "VTU": 20,
+        "complete_disks": 20
+      },
+      "WRF": {
+        "B": 19,
+        "VTL": 20,
+        "VTU": 20,
+        "complete_disks": 20
+      }
+    }
+  },
   "precipitation": {
     "manifest": "data/precipitation/manifest.json",
     "checks": {
@@ -1004,12 +1090,16 @@
   },
   "products": {
     "analyses/01_lec.html": {
-      "sha256": "e66105d5137a02b283b2e3b423869ddf08984eb629146466b504484b5448f759",
-      "bytes": 14543
+      "sha256": "091720399f1957e5fd8507058725eb9545c46cbf009cdba32593896208693113",
+      "bytes": 14706
+    },
+    "analyses/03_termica.html": {
+      "sha256": "4de3ed921a7a230419548ee26ca76884c061266cad955dd94f3205ed42a0a735",
+      "bytes": 10602
     },
     "analyses/sinotica.html": {
-      "sha256": "00b09b50ebad0e5613a1de6b83cbd26ae679297676c726eb9cd7ce43ea441270",
-      "bytes": 9168
+      "sha256": "733961cfa17dd18fe1acba9cf33846201c6791f3bb07f5e6fe82488c111d4ccf",
+      "bytes": 9248
     },
     "assets/charts.js": {
       "sha256": "6adce3f80f3cebf3f1db4b65c139deb9bf5b2c498c730c9bbb1e4dee78ea48bf",
@@ -1028,8 +1118,8 @@
       "bytes": 17254
     },
     "assets/lec.js": {
-      "sha256": "aa668893af1678a714444b441a72f7bc7adc6f2c719db9f40430f643be522131",
-      "bytes": 13813
+      "sha256": "8b0cb94c4c33a546a4c4f99554a78b024e8fe5cc56aec086b3b65713bb150181",
+      "bytes": 13920
     },
     "assets/master-logo.png": {
       "sha256": "29e1bb6b788200a98c41f81b95fa47f46aad2732a4686da563e1913dfde93628",
@@ -1055,9 +1145,13 @@
       "sha256": "3d33c591983c1e61b51e041499f560a350ad68a3b1c9094ff693a3e9f019abc0",
       "bytes": 7446
     },
+    "assets/thermal.js": {
+      "sha256": "700261f5e459888df9e9f9a28a5d03df79f4c13a5ae6372d0c644c4b94f3fb5b",
+      "bytes": 13354
+    },
     "assets/time.js": {
-      "sha256": "8dcc71700b1c5767ce3894cf2c55032ac98b2f9c6d438a8d4510cd73149e6391",
-      "bytes": 7022
+      "sha256": "64a9dc5ae110e5c94626231af2ef87f963bf7c15c6f05d21797efd63192296d6",
+      "bytes": 7081
     },
     "assets/track.js": {
       "sha256": "b1f2072e8a8d256abbb2e8467e39a4e0354fb7cc7fe327014ed1371fe1ff7d82",
@@ -1200,8 +1294,8 @@
       "bytes": 414
     },
     "data/lec.js": {
-      "sha256": "c76dce3442eacdf47e8b37323b00657eb85067d5487621a74d4bcfb50009e40d",
-      "bytes": 903008
+      "sha256": "f8b964483644d95cb4b2b4a2839bbe88b075d6d6cb27ef67e4cab174ee9702f9",
+      "bytes": 1011926
     },
     "data/precipitation/frames/imerg-24h-00.js": {
       "sha256": "04d4779e337ab70e20637fb50e3a5a2373540cb6f1df06ac57078266af3fddcb",
@@ -6296,16 +6390,40 @@
       "bytes": 109608
     },
     "data/synoptic/wrf/track.js": {
-      "sha256": "447fa784ba0deb018abd8ff1188532242ce2f60a9ef48a002ca51cf15b5fb9c5",
-      "bytes": 7797
+      "sha256": "523a333a687f487d252aa87e55da41a1253a86bfe23ec51ddc2fe4ba35c4612c",
+      "bytes": 8407
+    },
+    "data/thermal/checks.json": {
+      "sha256": "160cde1a01c96f5a7b2d42f7e35ac5d82dcf5d572e8004106ea8ebf410132e7e",
+      "bytes": 172
+    },
+    "data/thermal/cps.csv": {
+      "sha256": "b6bad197ae180cfafec60ee7cfb3f8a800e68ce0bb579e5fdab5b75f48075cc6",
+      "bytes": 5696
+    },
+    "data/thermal/index.js": {
+      "sha256": "caa9ac46727fa459642c455f8e0ca9e2fe9a66943fc1668b9ac319d461dad469",
+      "bytes": 7237427
+    },
+    "data/thermal/manifest.json": {
+      "sha256": "d3ffc19dbd1132ab3a49ca703ca616283ca7b01f044e6e9123892470a1817fd2",
+      "bytes": 3392
+    },
+    "data/thermal/temperature.csv": {
+      "sha256": "23504b1d96edda6e7cd1a83649f8c799851a8c600ce894bf3032fa59e80ecc21",
+      "bytes": 91613
     },
     "figures/ERA5-periodos.png": {
       "sha256": "8aa1706b849cae62a51414005423b97696f5c86b9dcc2bd5b9d8aa40622d0b30",
       "bytes": 69135
     },
+    "figures/WRF-periodos.png": {
+      "sha256": "260a99a406a5f6bf60d7a4b450ea5706f9ecf1365f145da6097fdb948999ec04",
+      "bytes": 247391
+    },
     "index.html": {
-      "sha256": "439e6eb9da7a46482c8007912caee205fbd293ff53fa15d5c952d86c7e608379",
-      "bytes": 6143
+      "sha256": "9c419c8321b8aa3c3b5513768302cbdd632aa829c1300718bae3f7b78077ade9",
+      "bytes": 6677
     }
   }
 }
