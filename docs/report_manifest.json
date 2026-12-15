@@ -1,9 +1,9 @@
 {
   "report": "bigua",
   "schema": 1,
-  "code_commit": "202c7e24e266aba7f844b5d2d213e0f75750fad5",
+  "code_commit": "ef98c87c75b58fed08fff7f3e4acdf28ba0f604f",
   "tracked_worktree_dirty": false,
-  "generated_utc": "2026-12-15T15:59:36.728542+00:00",
+  "generated_utc": "2026-12-15T17:41:09.242765+00:00",
   "modules": [
     {
       "id": "synoptic",
@@ -1110,8 +1110,8 @@
       "bytes": 1711
     },
     "assets/cycle.js": {
-      "sha256": "a972394d484f875ea23df02ac941d25da0f2e642d3a6fa150996d24dc1b60697",
-      "bytes": 7274
+      "sha256": "13820d201e8cf47169a02716cd6e31796dbfde59d05056193b3236736ecd9d66",
+      "bytes": 7245
     },
     "assets/families.js": {
       "sha256": "93a7f6b9ba93d4da71b06688edeb34ab7e50e6b045dc1b0ea684f2d23d7caa31",
@@ -1130,8 +1130,8 @@
       "bytes": 2257
     },
     "assets/report.css": {
-      "sha256": "9f6d09520eac6877d099c6570763742b27b9643aeca2c28d418f9d925de96eb1",
-      "bytes": 12563
+      "sha256": "914a0ba0ac85794e6d5b3b6082bf84fa33b3588000ed38e9f52a2fc70332d4c0",
+      "bytes": 12625
     },
     "assets/report.js": {
       "sha256": "7542fa78cff24707bf0dfb642e8a510b0666090d1ed7f3e7eb19028eee09ad9c",

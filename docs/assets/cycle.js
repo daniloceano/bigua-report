@@ -6,7 +6,7 @@ window.BiguaCycle = (() => {
   const T = BiguaTerms;
   const energy = ["Az", "Ae", "Kz", "Ke"];
   // Conversions connect the inner boxes. B crosses the sides and R enters vertically.
-  const nodes = {Az: [.31, .73], Kz: [.69, .73], Ae: [.31, .27], Ke: [.69, .27]};
+  const nodes = {Az: [.31, .74], Kz: [.69, .74], Ae: [.31, .26], Ke: [.69, .26]};
   const boundary = {Az: "BAz", Ae: "BAe", Kz: "BKz", Ke: "BKe"};
   const auxiliary = {Az: "Gz", Ae: "Ge", Kz: "BΦZ", Ke: "BΦE"};
   const sign = (v, digits = 3) => (v > 0 ? "+" : "") + C.fmt(v, digits);
@@ -18,22 +18,22 @@ window.BiguaCycle = (() => {
       if (y === yy) {
         const margin = .10;
         return {term, from: [x + Math.sign(xx - x) * margin, y], to: [xx - Math.sign(xx - x) * margin, yy],
-          text: [.5, y + .15]};
+          text: [.5, y + .11]};
       }
       const verticalSign = Math.sign(yy - y);
-      return {term, from: [x, y + verticalSign * .12], to: [xx, yy - verticalSign * .12],
+      return {term, from: [x, y + verticalSign * .10], to: [xx, yy - verticalSign * .10],
         text: [x < .5 ? x - .02 : x + .02, .50], anchor: x < .5 ? "right" : "left"};
     });
     for (const box of energy) {
       const [x, y] = nodes[box];
       const left = x < .5;
       const upper = y > .5;
-      const outside = left ? .04 : .96;
+      const outside = left ? .105 : .895;
       const near = x + (left ? -.095 : .095);
       transfers.push({term: boundary[box], from: [outside, y], to: [near, y],
-        text: [left ? .015 : .985, y + .145], anchor: left ? "left" : "right"});
-      transfers.push({term: run.budgets[box].residual, from: [x, upper ? .93 : .07],
-        to: [x, y + (upper ? .12 : -.12)], text: [x, upper ? .975 : .025]});
+        text: [left ? .145 : .855, y + .11]});
+      transfers.push({term: run.budgets[box].residual, from: [x, upper ? .905 : .095],
+        to: [x, y + (upper ? .09 : -.09)], text: [x, upper ? .935 : .065]});
     }
     return transfers;
   }
@@ -51,8 +51,8 @@ window.BiguaCycle = (() => {
     const diagnostics = energy.map((term) => {
       const [x, y] = nodes[term];
       const name = auxiliary[term];
-      return text(x < .5 ? .02 : .98, y - .145, name + " " + sign(m[name]), {
-        xanchor: x < .5 ? "left" : "right", font: {size: 11, color: "#535b62"}});
+      return text(x, y > .5 ? .985 : .015, name + " " + sign(m[name]), {
+        font: {size: 11, color: "#535b62"}});
     });
     const annotations = arrows.flatMap(({term, from, to, text: position, anchor}) => {
       const v = m[term];
@@ -65,7 +65,7 @@ window.BiguaCycle = (() => {
         text(...position, term + " " + sign(v), {font: {size: 11, color: ink}, xanchor: anchor || "center"})
       ];
     });
-    return C.plot(graph, [], {height: 228, showlegend: false,
+    return C.plot(graph, [], {height: 310, showlegend: false,
       xaxis: {range: [0, 1], visible: false, fixedrange: true},
       yaxis: {range: [0, 1], visible: false, fixedrange: true},
       margin: {l: 5, r: 5, b: 8, t: 8}, annotations: [...annotations, ...boxes, ...diagnostics]});
@@ -124,6 +124,7 @@ window.BiguaCycle = (() => {
         columns.push({label: heading.textContent + " · " + title.textContent, period});
         if (period?.n) {
           const graph = document.createElement("div");
+          graph.className = "cycle-plot";
           graph.id = "cycle-plot-" + i + "-" + k;
           figure.append(graph);
           plots.push(drawPlot(graph.id, period, arrows, showRate, scale));

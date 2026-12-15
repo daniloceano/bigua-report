@@ -238,6 +238,7 @@ tbody th { font-weight: 600; }
   font-weight: bold;
   line-height: 1.3;
 }
+.cycle-plot { width: min(100%, 400px); margin-inline: auto; }
 .cycle-card .detail { text-align: center; }
 @container (max-width: 625px) {
   .cycle-pair { grid-template-columns: minmax(0, 1fr); }
