@@ -34,20 +34,38 @@
   }
 
   function drawVorticity() {
-    const traces = datasets.map((item, i) => (
-      C.trace(item.time, item.intensity.values, item.reference.dataset, "tendency", item.intensity.units, {
-        line: {color: i ? "#994927" : "#265875", width: 2, dash: i ? "dash" : "solid"}
-      })
-    ));
+    const independent = $("vorticity-scale").value === "independent";
+    const unit = "10⁻⁴ s⁻¹";
+    const axisTitle = "ζ850 (" + unit + ")";
+    const axes = {ERA5: {axis: "y", color: "#265875"}, WRF: {axis: "y2", color: "#994927"}};
+    const traces = [];
+    const markers = [];
     for (const item of datasets) {
+      const name = item.reference.dataset;
+      const wrf = name === "WRF";
+      const {axis, color} = axes[name] ?? {axis: "y", color: P.terms[name]};
+      const yaxis = independent ? axis : "y";
+      const values = item.intensity.values.map(value => value * 1e4);
+      const label = independent ? name + (wrf ? " · eixo direito" : " · eixo esquerdo") : name;
+      traces.push(C.trace(item.time, values, label, "tendency", unit, {
+        yaxis, line: {color, width: 2, dash: wrf ? "dash" : "solid"}
+      }));
       for (const phase of BiguaTime.own(item)?.byPhase || []) {
-        traces.push({x: phase.indices.map(i => item.time[i]), y: phase.indices.map(i => item.intensity.values[i]),
-          name: item.reference.dataset + " · " + F.phaseName(phase), type: "scatter", mode: "markers", showlegend: false,
-          marker: {color: F.phaseColor(phase), symbol: P.phase[phase.type].symbol, size: 7}});
+        markers.push({x: phase.indices.map(i => item.time[i]), y: phase.indices.map(i => values[i]),
+          yaxis, name: name + " · " + F.phaseName(phase), type: "scatter", mode: "markers", showlegend: false,
+          marker: {color: F.phaseColor(phase), symbol: P.phase[phase.type].symbol, size: 7},
+          hovertemplate: "%{x|%d/%m %H:%M} UTC<br>%{y:.5g} " + unit + "<extra>%{fullData.name}</extra>"});
       }
     }
-    return C.plot("vorticity-plot", traces, {...timeline(), height: 310,
-      yaxis: C.axis({title: "ζ850 (s⁻¹)", tickformat: ".2~s"})});
+    set("vorticity-scale-note", independent
+      ? "Escalas independentes · ERA5 à esquerda e WRF à direita. Compare a evolução temporal em cada eixo."
+      : "Escala compartilhada · comparação absoluta entre ERA5 e WRF.");
+    const layout = {...timeline(), height: 325, margin: {l: 68, r: independent ? 68 : 20, t: 64, b: 60},
+      yaxis: C.axis({title: axisTitle, tickformat: "~f", nticks: 5,
+        ...(independent ? {tickfont: {color: axes.ERA5.color}} : {})})};
+    layout.yaxis2 = C.axis({title: axisTitle, tickformat: "~f", nticks: 5, visible: independent,
+      tickfont: {color: axes.WRF.color}, overlaying: "y", side: "right", showgrid: false, zeroline: false});
+    return C.plot("vorticity-plot", [...traces, ...markers], layout);
   }
 
   function drawPhaseInfo() {
@@ -242,6 +260,7 @@
   }, "click");
   listen("pressure", () => { pressureIndex = Number($("pressure").value); return drawFamilies(); });
   listen("independent-y", drawFamilies);
+  listen("vorticity-scale", drawVorticity);
   listen("period-mode", () => Promise.all([drawFamilies(), drawCycles()]));
   listen("cycle-box", drawCycles);
   listen("budget-details", diagnostics, "toggle");
@@ -249,6 +268,8 @@
   listen("aux-term", drawAux);
 
   facts();
+  $("vorticity-scale-controls").hidden = !["ERA5", "WRF"].every(name =>
+    datasets.some(item => item.reference.dataset === name));
   drawPhaseInfo();
   drawEquations();
   await Promise.all([updateAll(), drawCycles()]);

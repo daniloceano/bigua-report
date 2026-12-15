@@ -89,8 +89,15 @@
   <div id="phase-content">
     <p id="phase-source" class="detail"></p>
     <figure>
+      <div id="vorticity-scale-controls" class="controls" hidden>
+        <label>Escala da vorticidade <select id="vorticity-scale" aria-describedby="vorticity-scale-note">
+          <option value="shared">Escala compartilhada</option>
+          <option value="independent">Escalas independentes</option>
+        </select></label>
+      </div>
+      <p id="vorticity-scale-note" class="detail" role="status"></p>
       <div id="vorticity-plot" class="chart" aria-label="Vorticidade relativa original da trajetória"></div>
-      <figcaption>Vorticidade relativa a 850 hPa (s⁻¹) da coluna <code>min_max_zeta_850</code>. Valores mais negativos indicam maior intensidade ciclônica no Hemisfério Sul. A linha contínua indica ERA5 e a tracejada indica WRF. Os marcadores usam as fases próprias disponíveis.</figcaption>
+      <figcaption>Vorticidade relativa a 850 hPa, exibida em 10⁻⁴ s⁻¹, da coluna <code>min_max_zeta_850</code>. Valores mais negativos indicam maior intensidade ciclônica no Hemisfério Sul. A linha contínua indica ERA5 e a tracejada indica WRF. Os marcadores usam as fases próprias disponíveis.</figcaption>
       <div id="vorticity-equation"></div>
     </figure>
     <div id="phase-table" class="table-wrap"></div>
