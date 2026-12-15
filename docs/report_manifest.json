@@ -1,9 +1,9 @@
 {
   "report": "bigua",
   "schema": 1,
-  "code_commit": "602492d2053e4b4f6f51b8a2270d838c41e7731b",
+  "code_commit": "88f1572e8153b123a9665c1dea3e24288b073540",
   "tracked_worktree_dirty": false,
-  "generated_utc": "2026-12-15T15:09:09.357845+00:00",
+  "generated_utc": "2026-12-15T15:21:27.890340+00:00",
   "modules": [
     {
       "id": "synoptic",
@@ -1090,8 +1090,8 @@
   },
   "products": {
     "analyses/01_lec.html": {
-      "sha256": "d91253a5016d60934e5eadd2c455fe79f74beecc58246c868022ca0a456001dc",
-      "bytes": 15139
+      "sha256": "81ce5c8f3223c59fd0ede59daa9e768980589de62d01f06914bc90f6e107e0c9",
+      "bytes": 15120
     },
     "analyses/03_termica.html": {
       "sha256": "4de3ed921a7a230419548ee26ca76884c061266cad955dd94f3205ed42a0a735",
@@ -1110,8 +1110,8 @@
       "bytes": 1711
     },
     "assets/cycle.js": {
-      "sha256": "fafccecbb5c8ef88fb8e2ac9457d585352d3e9fa8598d0aa505add2b32c2812c",
-      "bytes": 6248
+      "sha256": "b687916b8de645fdbe55094c5a8597fb7ea9f14a7a5eb543ad418399ef63eecd",
+      "bytes": 7240
     },
     "assets/families.js": {
       "sha256": "93a7f6b9ba93d4da71b06688edeb34ab7e50e6b045dc1b0ea684f2d23d7caa31",
@@ -1130,8 +1130,8 @@
       "bytes": 2257
     },
     "assets/report.css": {
-      "sha256": "7c3071e3e7bcd2cd5bafbb7c1f3dd8a5370c54128ad0019f4ca55808c42ebccd",
-      "bytes": 12050
+      "sha256": "9f6d09520eac6877d099c6570763742b27b9643aeca2c28d418f9d925de96eb1",
+      "bytes": 12563
     },
     "assets/report.js": {
       "sha256": "7542fa78cff24707bf0dfb642e8a510b0666090d1ed7f3e7eb19028eee09ad9c",
