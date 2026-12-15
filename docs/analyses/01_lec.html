@@ -20,6 +20,7 @@
 <script defer src="../data/lec.js"></script>
 <script defer src="../assets/families.js"></script>
 <script defer src="../assets/cycle.js"></script>
+<script defer src="../assets/lps.js"></script>
 <script defer src="../data/lec-comparison.js"></script>
 <script defer src="../assets/lec.js"></script>
 </head>
@@ -123,6 +124,34 @@
   <p class="detail">Média aritmética dos horários observados no período, com passo regular. Os dias usam o intervalo de 00 UTC até a meia-noite seguinte, excluindo esta última. A cobertura informa horários presentes e esperados, sem extrapolação. As médias usam os períodos inteiros; o zoom e a janela de exibição da série não mudam a amostra.</p>
   <details open><summary>Identidades representadas</summary><div id="cycle-equations"></div></details>
   <details><summary>Valores dos diagramas em tabela</summary><div id="cycle-values" class="table-wrap"></div></details>
+</section>
+
+<section id="lps">
+  <h2>Espaço de fases de Lorenz (LPS)</h2>
+  <p class="question">Como as conversões e as trocas pelas fronteiras evoluem no ERA5 e no WRF?</p>
+  <div id="lps-explorer">
+    <div class="controls">
+      <label>Agregação do LPS <select id="lps-mode">
+        <option value="phase">Médias por fase</option>
+        <option value="day">Médias diárias (UTC)</option>
+        <option value="time">Todos os horários de 3 h</option>
+      </select></label>
+      <label id="lps-phase-controls">Fases do LPS <select id="lps-phases">
+        <option value="reference">Intervalos comuns definidos pelo ERA5</option>
+        <option value="own">Fases próprias de cada conjunto</option>
+      </select></label>
+    </div>
+    <figure>
+      <p id="lps-selection" class="detail" aria-live="polite"></p>
+      <div id="lps-plot" class="chart" aria-label="Trajetórias de ERA5 e WRF nos espaços de conversões energéticas e de fluxos de fronteira"></div>
+      <figcaption>As setas seguem a ordem cronológica. O contorno espesso marca o primeiro ponto de cada trajetória e o anel externo indica o horário ou período selecionado. Clique na legenda para ocultar ou mostrar um conjunto, ou em um ponto de 3 h para mover o <a href="#time-control">controle temporal</a>. O ícone da câmera exporta a figura em SVG.</figcaption>
+    </figure>
+  </div>
+  <p><strong>(a) Conversões energéticas.</strong> Ca positivo transfere energia potencial disponível zonal (Az) para a componente eddy (Ae). Ck positivo transfere energia cinética eddy (Ke) para a componente zonal (Kz), conforme o LECTK. Cada conversão inverte o sentido quando seu valor é negativo. Assim, o quadrante superior esquerdo indica alimentação de Ae por Ca e de Ke por −Ck. No superior direito, há ganho de Ae e perda de Ke por essas conversões. No inferior esquerdo, há perda de Ae e ganho de Ke. No inferior direito, as duas componentes eddy perdem energia por essas vias. A diagonal pontilhada Ca = −Ck marca contribuições positivas de igual magnitude para Ae e Ke por essas duas conversões. Os demais termos também afetam seus balanços.</p>
+  <p><strong>(b) Fluxos de fronteira.</strong> BAe e BKe medem, respectivamente, as trocas líquidas de Ae e Ke pelas fronteiras da caixa. Valores positivos indicam importação e negativos indicam exportação. Do quadrante superior direito em sentido anti-horário, os sinais indicam importação de ambos, exportação de Ae com importação de Ke, exportação de ambos e importação de Ae com exportação de Ke.</p>
+  <p><strong>Cor e área dos círculos.</strong> Ge é a geração diabática de energia potencial disponível eddy, positiva quando acrescenta energia a Ae e negativa quando a reduz. Ke é a energia cinética dos desvios em relação à média zonal local. Os dois painéis usam as mesmas classes simétricas de Ge na paleta <i>vik</i>, com classe neutra em zero. A área interna dos círculos varia linearmente com Ke entre os extremos observados nos horários de 3 h dos dois conjuntos, correspondentes a diâmetros de 7 e 23 px.</p>
+  <p class="detail">Cada ponto agregado usa a média aritmética dos seis termos nos mesmos horários disponíveis. As fases incluem os dois extremos publicados pelo CycloPhaser. Os dias vão de 00 UTC até a meia-noite seguinte, excluída. A ordem segue cada arquivo de períodos e horários sem fase ficam fora das médias por fase. As coberturas parciais aparecem ao inspecionar os pontos.</p>
+  <p class="detail">O LPS descreve a evolução energética e a posição de um ponto, por si só, não classifica um Energy Pattern. O <a href="03_termica.html#cps">Cyclone Phase Space (CPS) de Hart</a> diagnostica a estrutura térmica por meio da assimetria e do vento térmico. A composição segue a figura <code>ep_centroids_lps.png</code> do artigo Energy Patterns.</p>
 </section>
 
 <section id="reservatorios" data-family>

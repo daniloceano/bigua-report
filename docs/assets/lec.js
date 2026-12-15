@@ -198,9 +198,10 @@
   const diagnostics = () => $("budget-details").open ? Promise.all([drawBudget(), drawAux()]) : Promise.resolve();
   const drawCycles = () => BiguaCycle.draw(displayed(), periodMode(), $("cycle-box").value === "rate");
   const drawFamilies = () => Promise.all(families.map(family => F.update(family, getState())));
+  const drawLps = () => lps(displayed(), timeIndex);
   function updateAll() {
     set("selection", C.fullTime(run.time[timeIndex]) + " · " + (end - start + 1) + " horários na janela de visualização.");
-    return Promise.all([drawTrack(timeIndex), drawVorticity(), diagnostics(), drawFamilies()]);
+    return Promise.all([drawTrack(timeIndex), drawVorticity(), diagnostics(), drawFamilies(), drawLps()]);
   }
 
   let pending;
@@ -211,6 +212,7 @@
     return pending;
   });
   const drawTrack = BiguaTrack.mount($("track-pair"), datasets, player.seekPoint);
+  const lps = BiguaLps.mount(datasets, player, name => $("show-" + name)?.click(), handle);
   timeIndex = player.setRun(datasets);
   const times = run.time.map((t, i) => [i, C.shortTime(t) + " UTC"]);
   options("start", times, start);
@@ -237,7 +239,7 @@
       controls.append(label);
       input.addEventListener("change", () => {
         if (!displayed().length) input.checked = true;
-        handle(() => Promise.all([drawFamilies(), drawCycles(), diagnostics()]));
+        handle(() => Promise.all([drawFamilies(), drawCycles(), diagnostics(), drawLps()]));
       });
     }
   }
@@ -263,6 +265,8 @@
   listen("vorticity-scale", drawVorticity);
   listen("period-mode", () => Promise.all([drawFamilies(), drawCycles()]));
   listen("cycle-box", drawCycles);
+  listen("lps-mode", drawLps);
+  listen("lps-phases", drawLps);
   listen("budget-details", diagnostics, "toggle");
   listen("budget", () => { updateAuxOptions(); return diagnostics(); });
   listen("aux-term", drawAux);
