@@ -249,4 +249,13 @@ tbody th { font-weight: 600; }
 .rain-swatch { display: inline-block; width: .85rem; height: .85rem; border: 1px solid #777f85; vertical-align: -.05rem; }
 .rain-dry { background: #fff; }
 .rain-missing { background: rgb(156,166,176); }
-#precipitacao { scroll-margin-top: 140px; }
+#precipitacao, #imagens-de-satelite { scroll-margin-top: 140px; }
+
+#sat-legend { max-width: 52rem; }
+#sat-legend .map-key[hidden] { display: none; }
+.sat-swatch {
+  display: inline-block; flex: none; width: .9rem; height: .9rem; vertical-align: middle;
+  border: 1px solid #666; background: var(--swatch, #ecedf1);
+}
+.sat-missing { background: repeating-linear-gradient(135deg, #c5cbd4 0 1px, #edf0f3 1px 5px); }
+#sat-grid .map-values:empty, #sat-grid .map-scale, #sat-grid .map-time:empty { display: none; }

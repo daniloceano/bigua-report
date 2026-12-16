@@ -21,6 +21,8 @@
 <script defer src="../data/synoptic/wrf/track.js"></script>
 <script defer src="../data/synoptic/sources.js"></script>
 <script defer src="../data/precipitation/index.js"></script>
+<script defer src="../data/satellite/index.js"></script>
+<script defer src="../assets/satellite.js"></script>
 <script defer src="../assets/synoptic.js"></script>
 </head>
 <body>
@@ -118,12 +120,62 @@
     <p class="detail">As três horas terminam no horário da barra. O modo de 24 horas mostra o último intervalo fixo completo de 00 a 00 UTC. A amostra parcial de 18/12 tem 12 horas e integra o total do evento. A janela do total é maior que a janela da barra do LEC.</p>
     <p class="source"><a href="../data/precipitation/manifest.json">Manifesto de precipitação e verificações</a></p>
   </section>
+  <section id="imagens-de-satelite" aria-busy="true">
+  <h2>Imagens de satélite</h2>
+  <p class="question">Como a circulação no ERA5 e no WRF se posiciona em relação às estruturas observadas pelo GOES-16?</p>
+  <p class="detail">Os dois painéis compartilham a mesma imagem observada. Os campos atmosféricos e os limites da grade do LECTK vêm da respectiva análise.</p>
+  <div class="controls synoptic-options">
+    <label>Imagem GOES-16
+      <select id="sat-product">
+        <option value="ch02">Visível · CH02 · 0,64 µm</option>
+        <option value="ch13" selected>Infravermelho · CH13 · 10,3 µm</option>
+        <option value="ch08">Vapor d’água · CH08 · 6,2 µm</option>
+        <option value="airmass">Air Mass RGB</option>
+      </select>
+    </label>
+    <label id="sat-palette-control">Paleta do infravermelho
+      <select id="sat-palette"><option value="ch13">Cinza</option><option value="ch13-noaa">NOAA</option></select>
+    </label>
+    <label>Nível <select id="sat-level"></select></label>
+    <label>Zoom dos mapas <select id="sat-zoom"></select></label>
+  </div>
+  <div class="controls synoptic-options" aria-label="Sobreposições">
+    <label><input type="checkbox" id="sat-height" checked> Contornos de HGT</label>
+    <label><input type="checkbox" id="sat-vectors" checked> Vetores de vento</label>
+    <label><input type="checkbox" id="sat-track" checked> Trajetória de referência</label>
+    <label><input type="checkbox" id="sat-center" checked> Posição do ciclone</label>
+    <label><input type="checkbox" id="sat-box"> Caixa móvel do LECTK</label>
+    <label><input type="checkbox" id="sat-coast" checked> Linha de costa</label>
+    <label>Opacidade da imagem <input type="range" id="sat-image-opacity" min="0" max="100" value="100"></label>
+    <label>Opacidade das sobreposições <input type="range" id="sat-layer-opacity" min="0" max="100" value="100"></label>
+  </div>
+  <p id="sat-time" class="detail" role="status"></p>
+  <div id="sat-grid" class="synoptic-grid"></div>
+  <div id="sat-legend" class="detail">
+    <div id="sat-scalar">
+      <div id="sat-units"></div>
+      <div id="sat-scale" class="map-scale"></div>
+    </div>
+    <ul id="sat-rgb" class="map-key" hidden aria-label="Interpretação do Air Mass RGB">
+      <li><span class="sat-swatch" style="--swatch:#b52007"></span> Vermelho escuro · altos níveis secos, possível influência do jato</li>
+      <li><span class="sat-swatch" style="--swatch:#0a0a8c"></span> Azul escuro · massa de ar fria</li>
+      <li><span class="sat-swatch" style="--swatch:#548235"></span> Verde · massa de ar quente</li>
+      <li><span class="sat-swatch" style="--swatch:#fff"></span> Branco · nuvem alta espessa</li>
+      <li><span class="sat-swatch" style="--swatch:#b5744f"></span> Bege · nuvem de nível médio</li>
+    </ul>
+    <p class="map-key"><span class="sat-swatch sat-missing"></span> Sem dados ou abaixo do limiar de iluminação no visível</p>
+  </div>
+  <p class="detail">O horário da imagem é o início da varredura. O ABI observa partes do disco em instantes diferentes. A máscara do visível exige elevação solar de pelo menos 5° no meio da varredura. As imagens usam uma grade regional comum, por vizinho mais próximo, com resolução efetiva variável entre os canais.</p>
+  <p class="detail">A georreferência assume a superfície. A paralaxe pode deslocar nuvens altas em relação à costa e às camadas do modelo. O CH08 responde à emissão de uma camada atmosférica ampla, cuja altura varia com a umidade e a temperatura. As cores do Air Mass RGB dependem das diferenças de temperatura de brilho, da latitude e do ângulo de visão. A comparação é qualitativa.</p>
+  <p class="source">Dados GOES-16 ABI · NOAA / CPTEC-INPE. Paletas e composição adaptadas de sat_goes, Victor Ranieri · <a href="../assets/vendor/LICENSE-sat-goes">licença MIT</a> · <a href="../data/satellite/manifest.json">manifesto das imagens e verificações</a>.</p>
+</section>
+
 </div>
 
 <section id="metodo">
   <h2>Dados e método</h2>
   <p class="question">O que os mapas representam e quais são seus limites?</p>
-  <p>As cartas compartilham a extensão regional do ERA5 e os mesmos horários UTC. O ERA5 usa a grade original. O WRF usa uma seleção de nós nativos, em geral a cada oito pontos, com margem para cobrir a mesma janela. A visualização usa o nó mais próximo. A projeção equiretangular usa o paralelo central do domínio. A linha de costa é da Natural Earth, 1:110 milhões. A cor de cada trajetória indica as fases próprias disponíveis. Os pontos do WRF permanecem neutros enquanto a classificação com CycloPhaser está pendente.</p>
+  <p>As cartas compartilham a extensão regional do ERA5 e os mesmos horários UTC. O ERA5 usa a grade original. O WRF usa uma seleção de nós nativos, em geral a cada oito pontos, com margem para cobrir a mesma janela. A visualização usa o nó mais próximo. A projeção equiretangular usa o paralelo central do domínio. A linha de costa é da Natural Earth, 1:110 milhões. A cor de cada trajetória indica as fases próprias disponíveis. Pontos fora dos intervalos arquivados ficam sem classificação.</p>
   <p>A magnitude do vento é √(u² + v²), em m s⁻¹. Os vetores indicam para onde sopra o vento. A densidade dos vetores é ajustada apenas no desenho. A altura geopotencial (HGT) vem em metros no WRF. No ERA5 é o geopotencial dividido por 9,80665 m s⁻². Os contornos usam os mesmos valores em metros nos dois conjuntos. A escala de vento por nível é fixa e abrange ambos os conjuntos.</p>
   <p>Os produtos de entrada não incluem pressão de superfície. Os pontos abaixo do terreno não podem ser identificados e podem aparecer nas cartas de baixos níveis, especialmente em 1000 hPa. A HGT dessa superfície isobárica é expressa em metros. A associação entre um máximo de vento em altos níveis e a intensificação do ciclone exige outros diagnósticos.</p>
   <p class="source">Referências · Cartas sinóticas do Akará, figuras 5, 6 e 11–14 (doi:10.1007/s00382-026-08062-x). Scientific Colour Maps 9.0.0, Fabio Crameri (doi:10.5281/zenodo.24343380).</p>

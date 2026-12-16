@@ -128,6 +128,9 @@ window.BiguaFrames = (() => {
   }
   const zoomControls = [$("map-zoom"), $("rain-zoom")];
   zoomControls[1].replaceChildren(...[...zoomControls[0].options].map(option => option.cloneNode(true)));
+  const satellite = window.BIGUA_SATELLITE ? mountBiguaSatellite({
+    makePanel, paint, overlays, drawContours, drawVectors, pressures, datasets, runTracks, track, zoomControls
+  }) : null;
   const show = (layer) => $("show-" + layer).checked;
   const status = (message) => { $("synoptic-status").textContent = message; };
   let index, trackIndex, sequence = 0, rainSequence = 0, snapshot, rainSnapshot, bounds = extent;
@@ -310,12 +313,15 @@ window.BiguaFrames = (() => {
     stroke(ctx, "#273340", .95, "#ffffffc0");
   }
 
-  function overlays(ctx, p, i, selectedTrack) {
-    ctx.beginPath();
-    window.BIGUA_COAST.forEach((points) => line(ctx, points, p));
-    stroke(ctx, "#362e2b", 1.05, "#faf7e9e0");
+  function overlays(ctx, p, i, selectedTrack, visible = null, reference = selectedTrack) {
+    const active = visible || (name => name === "coast" || show(name));
+    if (active("coast")) {
+      ctx.beginPath();
+      window.BIGUA_COAST.forEach((points) => line(ctx, points, p));
+      stroke(ctx, "#362e2b", 1.05, "#faf7e9e0");
+    }
     const marker = selectedTrack.boxes[i];
-    if (show("box")) {
+    if (active("box")) {
       const [w, e, s, n] = marker.selected;
       ctx.beginPath();
       ctx.rect(p.x(w), p.y(n), p.x(e) - p.x(w), p.y(s) - p.y(n));
@@ -323,19 +329,19 @@ window.BiguaFrames = (() => {
       stroke(ctx, "#222e49", 1.8, "#fff");
       ctx.setLineDash([]);
     }
-    if (show("track")) {
+    if (active("track")) {
       ctx.beginPath();
-      line(ctx, selectedTrack.boxes.map((b) => [b.x, b.y]), p);
+      line(ctx, reference.boxes.map((b) => [b.x, b.y]), p);
       stroke(ctx, "#162631", 1.5, "#fff");
-      selectedTrack.boxes.forEach((point, j) => {
+      reference.boxes.forEach((point, j) => {
         ctx.beginPath();
         ctx.arc(p.x(point.x), p.y(point.y), 2.8, 0, 2 * Math.PI);
-        ctx.fillStyle = P.phaseColor(BiguaTime.phaseAt(selectedTrack, j));
+        ctx.fillStyle = P.phaseColor(BiguaTime.phaseAt(reference, j));
         ctx.fill();
         stroke(ctx, "#fff", .9);
       });
     }
-    if (show("center")) {
+    if (active("center")) {
       const x = p.x(marker.x), y = p.y(marker.y);
       ctx.beginPath();
       ctx.moveTo(x - 7, y);
@@ -446,6 +452,7 @@ window.BiguaFrames = (() => {
   function drawAll() {
     drawMaps();
     drawRain();
+    satellite?.draw();
   }
 
   async function refreshRain(i) {
@@ -530,13 +537,13 @@ window.BiguaFrames = (() => {
 
   const player = BiguaTime.mount($("time-control"), (i) => {
     index = i;
-    return Promise.all([refresh(i), refreshRain(i)]);
+    return Promise.all([refresh(i), refreshRain(i), satellite?.refresh(i)]);
   });
   const drawTrack = BiguaTrack.mount($("track-pair"), runTracks, player.seekPoint);
   index = player.setRun(runTracks);
   await drawTrack(index);
   trackIndex = index;
-  await Promise.all([refresh(index), refreshRain(index)]);
+  await Promise.all([refresh(index), refreshRain(index), satellite?.refresh(index)]);
   zoomControls.forEach(control => control.addEventListener("change", zoom));
   rainMode.addEventListener("change", () => refreshRain(index));
   levelControls.forEach(level => level.addEventListener("change", () => refresh(index)));
