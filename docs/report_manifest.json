@@ -1,9 +1,9 @@
 {
   "report": "bigua",
   "schema": 1,
-  "code_commit": "5aeafd0144a14e8c896fb251ed1c62659c78a2a3",
+  "code_commit": "8355daef0805d73f65f4970d3be2b2d13782cd0d",
   "tracked_worktree_dirty": false,
-  "generated_utc": "2026-12-17T14:39:13.280405+00:00",
+  "generated_utc": "2026-12-17T14:58:38.529516+00:00",
   "modules": [
     {
       "id": "experiment",
@@ -1159,8 +1159,8 @@
       "bytes": 2257
     },
     "assets/report.css": {
-      "sha256": "994fa070008283670978c5ba9e76234a9e69d1cadf61a2647c184be6d4ca8c1b",
-      "bytes": 13329
+      "sha256": "806378fa4a00494295ad12f4ac2360dcbe76af42331b066360307f31c07a7ac0",
+      "bytes": 13388
     },
     "assets/report.js": {
       "sha256": "7542fa78cff24707bf0dfb642e8a510b0666090d1ed7f3e7eb19028eee09ad9c",
@@ -1326,17 +1326,21 @@
       "sha256": "b959387b728050a1a28fd26d1c393428eefaadb5a3eb76637f5993fe69579692",
       "bytes": 6912
     },
+    "assets/wrf-domains.js": {
+      "sha256": "ad76f5f07e74a9ae7c363e7e0caf0ce29ad29fa48267f803b066138abaf12a19",
+      "bytes": 2310
+    },
     "avaliacao-das-simulacoes.html": {
       "sha256": "e75ba0534ded5401056f80f0f3c170e8194f63d3efbd2fdc9b6cda9d0673e8a2",
       "bytes": 4025
     },
     "configuracao-experimental.html": {
-      "sha256": "0dcd64e0c493b431e1dd372cb4f062298a8816b0afd6eb920952f1b2f2664aaf",
-      "bytes": 20719
+      "sha256": "641785751fce6355b566841b56cc6425efbd7deccfb21e5a38f7c51c4e7c2d1d",
+      "bytes": 22255
     },
     "data/experiment.json": {
-      "sha256": "7c76c44b1e9bb2cf1ebd0191c3f128ab032ffca3549d4383dbd8aded5956c8b6",
-      "bytes": 20769
+      "sha256": "51f359efdabb880fe6fcb542c86ece46364184ba583414fb7114709846b63437",
+      "bytes": 21221
     },
     "data/lec-comparison.js": {
       "sha256": "db1ace5b6b83e6f10e66028bf09ca34baf85f8ce5e4ef8b2e6ee5fa032524216",
@@ -6933,6 +6937,10 @@
     "data/thermal/temperature.csv": {
       "sha256": "23504b1d96edda6e7cd1a83649f8c799851a8c600ce894bf3032fa59e80ecc21",
       "bytes": 91613
+    },
+    "data/wrf-domains.js": {
+      "sha256": "a8834bf5d4ed4020c601ea548601bfd12330fefc4d62238da8e12c5af98449c5",
+      "bytes": 1674
     },
     "figures/ERA5-periodos.png": {
       "sha256": "8aa1706b849cae62a51414005423b97696f5c86b9dcc2bd5b9d8aa40622d0b30",

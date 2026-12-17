@@ -1,5 +1,22 @@
 {
   "schema": 1,
+  "domain_map": {
+    "domains": [
+      {
+        "id": "d02",
+        "label": "WRF d02",
+        "nominal_km": 3,
+        "geometry": "mass-centre-envelope",
+        "mass_shape_lat_lon": [
+          786,
+          879
+        ],
+        "latitude": "data/metadata/wrf_d02_lat.json",
+        "longitude": "data/metadata/wrf_d02_lon.json"
+      }
+    ],
+    "track_dataset": "ERA5"
+  },
   "summaries": [
     [
       "WRF",
@@ -640,7 +657,7 @@
     [
       "Projeção e geometria do aninhamento",
       "Pendente",
-      "As coordenadas recuperadas para o produto d02 são compatíveis com Mercator. A projeção original e as geometrias completas precisam ser verificadas com namelist.wps e cabeçalhos ou coordenadas de geo_em, met_em ou wrfinput de d01 e d02. Essa verificação é necessária para o mapa do aninhamento."
+      "A envoltória exibida usa os centros recuperados do d02, compatíveis com Mercator. Para localizar o d01 e verificar as bordas externas dos dois domínios, são necessários os arquivos geo_em.d01.nc e geo_em.d02.nc com os vértices. Cabeçalhos e coordenadas nativas de wrfinput ou wrfout, com o namelist.wps da execução, também podem permitir a reconstrução."
     ],
     [
       "Omega (ω)",

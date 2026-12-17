@@ -68,6 +68,7 @@ tbody th { font-weight: 600; }
 .experiment-table tbody th small { display: block; font-weight: normal; overflow-wrap: anywhere; }
 .experiment-records dt { font-weight: bold; }
 .experiment-records dd { margin: .15rem 0 .9rem; }
+.experiment-map { max-width: 740px; margin-inline: auto; }
 .numeric { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .equations { font-family: "Courier New", monospace; padding-left: 1rem; }
 .note { border-left: 2px solid #9bb2c2; margin: 1rem 0; padding: .15rem 0 .15rem 1rem; }
