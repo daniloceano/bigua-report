@@ -64,6 +64,10 @@ table { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 
 th, td { border-bottom: 1px solid var(--line); padding: .48rem .65rem; text-align: left; vertical-align: top; }
 thead { border-bottom: 2px solid #a7b0b7; }
 tbody th { font-weight: 600; }
+.experiment-table tbody th { width: 34%; }
+.experiment-table tbody th small { display: block; font-weight: normal; overflow-wrap: anywhere; }
+.experiment-records dt { font-weight: bold; }
+.experiment-records dd { margin: .15rem 0 .9rem; }
 .numeric { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .equations { font-family: "Courier New", monospace; padding-left: 1rem; }
 .note { border-left: 2px solid #9bb2c2; margin: 1rem 0; padding: .15rem 0 .15rem 1rem; }

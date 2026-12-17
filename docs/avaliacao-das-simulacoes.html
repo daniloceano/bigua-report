@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: blob:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Avaliação das simulações | Biguá</title>
+  <link rel="stylesheet" href="assets/report.css">
+  <script defer src="assets/report.js"></script>
+  
+  
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="institution">
+        <img src="assets/master-logo.png" alt="Logo do laboratório MASTER" width="402" height="237">
+        <div><strong>MASTER · IAG-USP</strong><span>Meteorologia Aplicada a Sistemas de Tempo Regionais</span></div>
+      </div>
+      <a class="brand" href="index.html">Relatório científico Biguá</a>
+    </div>
+  </header>
+  <div class="container page-grid">
+    <aside>
+      <nav aria-label="Índice do relatório">
+        <p class="nav-title">Índice</p>
+        <ul><li><a href="index.html">Visão geral</a></li><li><a href="configuracao-experimental.html">Configuração experimental</a></li><li><span aria-current="page">Avaliação das simulações</span><ul id="section-links"></ul></li><li><a href="analyses/sinotica.html">Evolução sinótica</a></li><li><a href="analyses/01_lec.html">Ciclo de Energia de Lorenz</a></li><li><a href="analyses/03_termica.html">Estrutura térmica do ciclone</a></li></ul>
+      </nav>
+    </aside>
+    <main id="conteudo" tabindex="-1">
+      <p class="note"><strong>Resultados preliminares, ainda não revisados cientificamente.</strong></p>
+      <h1>Avaliação das simulações</h1>
+<p class="intro">Como será avaliada a representação do Biguá pelo WRF e pelo MPAS-A?</p>
+<dl class="states"><div><dt>Disponibilidade</dt><dd>Planejamento</dd></div><div><dt>Revisão científica</dt><dd>Protocolo a definir</dd></div><div><dt>Artigo</dt><dd>A decidir</dd></div></dl>
+
+<section id="protocolo">
+  <h2>Protocolo previsto</h2>
+  <p>Com a disponibilidade das duas simulações, definir as referências de avaliação, as janelas comuns em UTC, a cobertura espacial e o tratamento de dados ausentes antes de calcular métricas.</p>
+  <dl class="experiment-records">
+    <dt>Trajetória e intensidade</dt>
+    <dd>Comparar a posição do centro, o horário de maior intensidade e a evolução da pressão mínima e do vento máximo, conforme a disponibilidade dos campos.</dd>
+    <dt>Validação quantitativa da precipitação</dt>
+    <dd>Definir acumulados, janelas e áreas comuns e verificar a comparabilidade com as estimativas observacionais antes de medir diferenças de magnitude e distribuição espacial.</dd>
+    <dt>Campos atmosféricos</dt>
+    <dd>Selecionar variáveis, níveis e referências. Verificar unidades, rotação do vento, comparabilidade de grades e tratamento dos pontos abaixo do terreno.</dd>
+    <dt>Comparação qualitativa com satélite</dt>
+    <dd>Confrontar a evolução e a organização das nuvens em horários comuns com as imagens observadas. Documentar os canais e os campos usados.</dd>
+    <dt>Síntese das métricas</dt>
+    <dd>Reunir as métricas aprovadas, com unidades, cobertura, referência, limitações e rastreabilidade aos dados de entrada.</dd>
+  </dl>
+</section>
+
+      <nav class="pager" aria-label="Navegação entre páginas"><a href="configuracao-experimental.html">Anterior · Configuração experimental</a><a href="analyses/sinotica.html">Próximo · Evolução sinótica</a></nav>
+    </main>
+  </div>
+  <footer class="container footer">
+    <span>Biguá · Laboratório MASTER, IAG-USP</span>
+    <a href="index.html#creditos">Créditos e licenças</a>
+    <a href="report_manifest.json">Manifesto de proveniência (JSON)</a>
+  </footer>
+</body>
+</html>

@@ -1,10 +1,32 @@
 {
   "report": "bigua",
   "schema": 1,
-  "code_commit": "bb4a53cce7759dc3f9d7635433d677650f6730fc",
+  "code_commit": "5aeafd0144a14e8c896fb251ed1c62659c78a2a3",
   "tracked_worktree_dirty": false,
-  "generated_utc": "2026-12-16T15:11:47.032711+00:00",
+  "generated_utc": "2026-12-17T14:39:13.280405+00:00",
   "modules": [
+    {
+      "id": "experiment",
+      "kind": "documentation",
+      "file": "configuracao-experimental.html",
+      "template": "experiment.html",
+      "title": "Configuração experimental",
+      "question": "Como foram configuradas as simulações do Biguá?",
+      "availability": "WRF documentado · MPAS-A pendente",
+      "review": "Vínculo com a execução WRF a confirmar",
+      "article": "A decidir"
+    },
+    {
+      "id": "evaluation",
+      "kind": "documentation",
+      "file": "avaliacao-das-simulacoes.html",
+      "template": "evaluation.html",
+      "title": "Avaliação das simulações",
+      "question": "Como será avaliada a representação do Biguá pelo WRF e pelo MPAS-A?",
+      "availability": "Planejamento",
+      "review": "Protocolo a definir",
+      "article": "A decidir"
+    },
     {
       "id": "synoptic",
       "file": "analyses/sinotica.html",
@@ -1093,16 +1115,16 @@
   },
   "products": {
     "analyses/01_lec.html": {
-      "sha256": "699d822796e6290826218ece1281102601bfa0f2b8211b30c9f811512e33d2a6",
-      "bytes": 19054
+      "sha256": "956ae8d241ef36abff6e732004ec4cb7d7e7cf6efbfbc6c2acacb915bf9dd618",
+      "bytes": 19222
     },
     "analyses/03_termica.html": {
-      "sha256": "4de3ed921a7a230419548ee26ca76884c061266cad955dd94f3205ed42a0a735",
-      "bytes": 10602
+      "sha256": "6bd7bfe138b2dba4faa4f1353e2fc9a47043ced5f3eb558aaa9f271eea322cc4",
+      "bytes": 10770
     },
     "analyses/sinotica.html": {
-      "sha256": "d16b6d12877744f6a0044b2d819c0327cc1a0b776f98218a8755420ece59eede",
-      "bytes": 13338
+      "sha256": "3cfeb10b48f0375b047c9c367d721c20253fa4e550c117ea9fd9f73f18454321",
+      "bytes": 13529
     },
     "assets/charts.js": {
       "sha256": "6adce3f80f3cebf3f1db4b65c139deb9bf5b2c498c730c9bbb1e4dee78ea48bf",
@@ -1137,8 +1159,8 @@
       "bytes": 2257
     },
     "assets/report.css": {
-      "sha256": "79b2f3298fc4226adda535debf16d54d4dd8f13af8faa8bc5aabc9de648da804",
-      "bytes": 13090
+      "sha256": "994fa070008283670978c5ba9e76234a9e69d1cadf61a2647c184be6d4ca8c1b",
+      "bytes": 13329
     },
     "assets/report.js": {
       "sha256": "7542fa78cff24707bf0dfb642e8a510b0666090d1ed7f3e7eb19028eee09ad9c",
@@ -1303,6 +1325,18 @@
     "assets/vendor/scm9/vik.txt": {
       "sha256": "b959387b728050a1a28fd26d1c393428eefaadb5a3eb76637f5993fe69579692",
       "bytes": 6912
+    },
+    "avaliacao-das-simulacoes.html": {
+      "sha256": "e75ba0534ded5401056f80f0f3c170e8194f63d3efbd2fdc9b6cda9d0673e8a2",
+      "bytes": 4025
+    },
+    "configuracao-experimental.html": {
+      "sha256": "0dcd64e0c493b431e1dd372cb4f062298a8816b0afd6eb920952f1b2f2664aaf",
+      "bytes": 20719
+    },
+    "data/experiment.json": {
+      "sha256": "7c76c44b1e9bb2cf1ebd0191c3f128ab032ffca3549d4383dbd8aded5956c8b6",
+      "bytes": 20769
     },
     "data/lec-comparison.js": {
       "sha256": "db1ace5b6b83e6f10e66028bf09ca34baf85f8ce5e4ef8b2e6ee5fa032524216",
@@ -6909,8 +6943,8 @@
       "bytes": 247391
     },
     "index.html": {
-      "sha256": "9c419c8321b8aa3c3b5513768302cbdd632aa829c1300718bae3f7b78077ade9",
-      "bytes": 6677
+      "sha256": "5f38f45f58c5e17603ed582da441296623cf0f59b2b275088a1bc9b82a2673f4",
+      "bytes": 7670
     }
   },
   "satellite": {

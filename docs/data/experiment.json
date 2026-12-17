@@ -1,0 +1,657 @@
+{
+  "schema": 1,
+  "summaries": [
+    [
+      "WRF",
+      "Configuração documentada, execução a confirmar",
+      "O namelist descreve duas grades fixas aninhadas com interação em duas vias. O produto recebido é compatível com as dimensões de massa do d02, a janela nominal e os níveis de pressão desse arquivo. A ligação com a execução que gerou a entrega permanece pendente."
+    ],
+    [
+      "MPAS-A",
+      "Configuração pendente",
+      "A comparação com a simulação em malha variável depende do recebimento dos arquivos de configuração, da grade e dos metadados de execução."
+    ]
+  ],
+  "columns": [
+    {
+      "id": "wrf-d01",
+      "label": "WRF · d01",
+      "model": "wrf"
+    },
+    {
+      "id": "wrf-d02",
+      "label": "WRF · d02",
+      "model": "wrf"
+    }
+  ],
+  "sections": [
+    {
+      "id": "dominios",
+      "title": "Domínios e integração",
+      "rows": [
+        {
+          "label": "Início e fim (UTC)",
+          "parameter": "start_*, end_*",
+          "status": "explicit",
+          "values": {
+            "wrf": "12/12/2024 00 UTC a 18/12/2024 12 UTC"
+          }
+        },
+        {
+          "label": "Duração",
+          "parameter": "run_days, run_hours",
+          "status": "derived",
+          "values": {
+            "wrf": "156 h (6 dias e 12 h)"
+          }
+        },
+        {
+          "label": "Espaçamento horizontal",
+          "parameter": "dx, dy",
+          "status": "explicit",
+          "values": {
+            "wrf-d01": "9 km",
+            "wrf-d02": "3 km"
+          }
+        },
+        {
+          "label": "Dimensões zonal × meridional (grade escalonada)",
+          "parameter": "e_we, e_sn",
+          "status": "explicit",
+          "values": {
+            "wrf-d01": "662 × 432",
+            "wrf-d02": "880 × 787"
+          }
+        },
+        {
+          "label": "Dimensões horizontais de massa",
+          "parameter": "e_we − 1, e_sn − 1",
+          "status": "derived",
+          "values": {
+            "wrf-d01": "661 × 431",
+            "wrf-d02": "879 × 786"
+          }
+        },
+        {
+          "label": "Interfaces verticais",
+          "parameter": "e_vert",
+          "status": "explicit",
+          "values": {
+            "wrf": "50"
+          }
+        },
+        {
+          "label": "Níveis de massa",
+          "parameter": "e_vert − 1",
+          "status": "derived",
+          "values": {
+            "wrf": "49"
+          }
+        },
+        {
+          "label": "Definição dos níveis verticais",
+          "parameter": "auto_levels_opt, dzbot, dzstretch_s, dzstretch_u, max_dz",
+          "status": "explicit",
+          "values": {
+            "wrf": "Estiramento em log(p) (2). Espessuras de 50 m na base e até 1.000 m. Fatores inferior e superior de 1,2 e 1,1."
+          }
+        },
+        {
+          "label": "Topo solicitado",
+          "parameter": "p_top_requested",
+          "status": "explicit",
+          "values": {
+            "wrf": "5.000 Pa (50 hPa)"
+          }
+        },
+        {
+          "label": "Passo exterior",
+          "parameter": "time_step, time_step_fract_num, time_step_fract_den",
+          "status": "explicit",
+          "values": {
+            "wrf-d01": "40 s (40 + 0/1)",
+            "wrf-d02": "Herdado pela razão temporal"
+          }
+        },
+        {
+          "label": "Passo interno nominal",
+          "parameter": "parent_time_step_ratio",
+          "status": "derived",
+          "values": {
+            "wrf-d01": "—",
+            "wrf-d02": "40/3 s (≈ 13,33 s)"
+          }
+        },
+        {
+          "label": "Passo adaptativo",
+          "parameter": "use_adaptive_time_step",
+          "status": "default",
+          "values": {
+            "wrf": "Desativado no guia (.false.). Valor efetivo a confirmar."
+          }
+        },
+        {
+          "label": "Razão espacial e temporal",
+          "parameter": "parent_grid_ratio, parent_time_step_ratio",
+          "status": "explicit",
+          "values": {
+            "wrf-d01": "Grade externa (1, 1)",
+            "wrf-d02": "1:3 (razões configuradas 3, 3)"
+          }
+        },
+        {
+          "label": "Interação entre domínios",
+          "parameter": "feedback, smooth_option",
+          "status": "explicit",
+          "values": {
+            "wrf": "Duas vias (1), com suavização e dessuavização na grade-mãe (2)"
+          }
+        },
+        {
+          "label": "Origem no domínio-pai (i, j)",
+          "parameter": "i_parent_start, j_parent_start",
+          "status": "explicit",
+          "values": {
+            "wrf-d01": "(1, 1)",
+            "wrf-d02": "(265, 85)"
+          }
+        },
+        {
+          "label": "Intervalo da forçante externa",
+          "parameter": "interval_seconds",
+          "status": "explicit",
+          "values": {
+            "wrf-d01": "10.800 s (3 h)",
+            "wrf-d02": "Fronteiras fornecidas pelo domínio-pai"
+          }
+        },
+        {
+          "label": "Saída principal (stream 0)",
+          "parameter": "history_interval",
+          "status": "explicit",
+          "values": {
+            "wrf-d01": "360 min (6 h)",
+            "wrf-d02": "60 min (1 h)"
+          }
+        },
+        {
+          "label": "Coordenada vertical",
+          "parameter": "hybrid_opt",
+          "status": "explicit",
+          "values": {
+            "wrf": "Híbrida terreno–pressão, cúbica de Klemp (2)"
+          }
+        },
+        {
+          "label": "Equações",
+          "parameter": "non_hydrostatic",
+          "status": "explicit",
+          "values": {
+            "wrf": "Não hidrostáticas (.true.)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fisica",
+      "title": "Parametrizações físicas",
+      "rows": [
+        {
+          "label": "Microfísica",
+          "parameter": "mp_physics",
+          "status": "explicit",
+          "values": {
+            "wrf": "Thompson (8)"
+          }
+        },
+        {
+          "label": "Convecção",
+          "parameter": "cu_physics",
+          "status": "explicit",
+          "values": {
+            "wrf-d01": "Ensemble de Grell–Freitas (3)",
+            "wrf-d02": "Desativada (0)"
+          }
+        },
+        {
+          "label": "Radiação de onda longa e curta",
+          "parameter": "ra_lw_physics, ra_sw_physics",
+          "status": "explicit",
+          "values": {
+            "wrf": "RRTMG em ambas as bandas (4, 4)"
+          }
+        },
+        {
+          "label": "Camada limite planetária",
+          "parameter": "bl_pbl_physics",
+          "status": "explicit",
+          "values": {
+            "wrf": "MYNN 2.5, fechamento de energia cinética turbulenta (5)"
+          }
+        },
+        {
+          "label": "Camada superficial",
+          "parameter": "sf_sfclay_physics",
+          "status": "explicit",
+          "values": {
+            "wrf": "MYNN (5)"
+          }
+        },
+        {
+          "label": "Superfície terrestre",
+          "parameter": "sf_surface_physics",
+          "status": "explicit",
+          "values": {
+            "wrf": "Noah-MP (4)"
+          }
+        },
+        {
+          "label": "Parametrização urbana",
+          "parameter": "sf_urban_physics",
+          "status": "explicit",
+          "values": {
+            "wrf": "Desativada (0)"
+          }
+        },
+        {
+          "label": "Interação nuvem–radiação",
+          "parameter": "icloud",
+          "status": "explicit",
+          "values": {
+            "wrf": "Ativada com fração de nuvens de Xu–Randall (1)"
+          }
+        },
+        {
+          "label": "Frequência e interpolação da radiação",
+          "parameter": "radt, swint_opt",
+          "status": "explicit",
+          "values": {
+            "wrf": "20 min. Onda curta interpolada com atualização do ângulo zenital solar (1)."
+          }
+        },
+        {
+          "label": "Frequência da camada limite",
+          "parameter": "bldt",
+          "status": "explicit",
+          "values": {
+            "wrf": "A cada passo (0)"
+          }
+        },
+        {
+          "label": "Chamada da convecção",
+          "parameter": "cudt",
+          "status": "explicit",
+          "values": {
+            "wrf-d01": "A cada passo (0)",
+            "wrf-d02": "Sem esquema convectivo (cudt = 0)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "noah-mp",
+      "title": "Opções do Noah-MP",
+      "rows": [
+        {
+          "label": "Vegetação dinâmica",
+          "parameter": "dveg",
+          "status": "explicit",
+          "values": {
+            "wrf": "Desativada, com índice de área foliar tabelado e fração máxima de vegetação (4)"
+          }
+        },
+        {
+          "label": "Resistência estomática",
+          "parameter": "opt_crs, opt_btr",
+          "status": "explicit",
+          "values": {
+            "wrf": "Ball–Berry (1) com fator de umidade do solo Noah (1)"
+          }
+        },
+        {
+          "label": "Coeficientes de troca na superfície",
+          "parameter": "opt_sfc",
+          "status": "explicit",
+          "values": {
+            "wrf": "Similaridade de Monin–Obukhov (1)"
+          }
+        },
+        {
+          "label": "Escoamento e água subterrânea",
+          "parameter": "opt_run",
+          "status": "explicit",
+          "values": {
+            "wrf": "Escoamento superficial e subsuperficial original com drenagem livre (3)"
+          }
+        },
+        {
+          "label": "Água super-resfriada e permeabilidade do solo congelado",
+          "parameter": "opt_frz, opt_inf",
+          "status": "explicit",
+          "values": {
+            "wrf": "Sem iteração (1) e efeito linear, mais permeável (1)"
+          }
+        },
+        {
+          "label": "Transferência radiativa no dossel",
+          "parameter": "opt_rad",
+          "status": "explicit",
+          "values": {
+            "wrf": "Dois fluxos na fração vegetada (3)"
+          }
+        },
+        {
+          "label": "Albedo da neve",
+          "parameter": "opt_alb",
+          "status": "explicit",
+          "values": {
+            "wrf": "Canadian Land Surface Scheme (CLASS, 2)"
+          }
+        },
+        {
+          "label": "Partição chuva–neve",
+          "parameter": "opt_snf",
+          "status": "explicit",
+          "values": {
+            "wrf": "Jordan (1991), código 1"
+          }
+        },
+        {
+          "label": "Temperatura na base do solo",
+          "parameter": "opt_tbot",
+          "status": "explicit",
+          "values": {
+            "wrf": "Temperatura a 8 m lida da entrada (2)"
+          }
+        },
+        {
+          "label": "Integração térmica da neve e do solo",
+          "parameter": "opt_stc",
+          "status": "explicit",
+          "values": {
+            "wrf": "Semi-implícita (1)"
+          }
+        },
+        {
+          "label": "Gelo de geleiras",
+          "parameter": "opt_gla",
+          "status": "explicit",
+          "values": {
+            "wrf": "Inclui mudança de fase (1)"
+          }
+        },
+        {
+          "label": "Resistência à evaporação superficial",
+          "parameter": "opt_rsf",
+          "status": "explicit",
+          "values": {
+            "wrf": "Sakaguchi e Zeng (2009), código 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dinamica",
+      "title": "Configurações dinâmicas",
+      "rows": [
+        {
+          "label": "Difusão turbulenta",
+          "parameter": "diff_opt",
+          "status": "explicit",
+          "values": {
+            "wrf": "Termos de mistura no espaço físico, na forma de tensões (2)"
+          }
+        },
+        {
+          "label": "Mistura horizontal",
+          "parameter": "km_opt",
+          "status": "explicit",
+          "values": {
+            "wrf": "Fechamento horizontal de Smagorinsky de primeira ordem (4)"
+          }
+        },
+        {
+          "label": "Difusão numérica de sexta ordem",
+          "parameter": "diff_6th_opt, diff_6th_factor",
+          "status": "explicit",
+          "values": {
+            "wrf": "Desativada (0). Fator 0,12 sem efeito com a opção desligada."
+          }
+        },
+        {
+          "label": "Coeficientes constantes de difusão",
+          "parameter": "khdif, kvdif",
+          "status": "explicit",
+          "values": {
+            "wrf": "0 m² s⁻¹ em ambas as direções. A mistura segue o fechamento configurado."
+          }
+        },
+        {
+          "label": "Amortecimento superior",
+          "parameter": "damp_opt, zdamp, dampcoef",
+          "status": "explicit",
+          "values": {
+            "wrf": "Rayleigh para casos reais (3) nos 5.000 m superiores, com coeficiente de 0,2 s⁻¹"
+          }
+        },
+        {
+          "label": "Amortecimento da velocidade vertical",
+          "parameter": "w_damping",
+          "status": "explicit",
+          "values": {
+            "wrf": "Ativado (1)"
+          }
+        },
+        {
+          "label": "Arrasto orográfico",
+          "parameter": "gwd_opt",
+          "status": "explicit",
+          "values": {
+            "wrf": "Arrasto de ondas de gravidade e bloqueio (1)"
+          }
+        },
+        {
+          "label": "Descentramento temporal acústico",
+          "parameter": "epssm",
+          "status": "explicit",
+          "values": {
+            "wrf": "0,2"
+          }
+        },
+        {
+          "label": "Advecção de umidade e escalares",
+          "parameter": "moist_adv_opt, scalar_adv_opt",
+          "status": "explicit",
+          "values": {
+            "wrf": "Definida positiva em ambas (1, 1)"
+          }
+        },
+        {
+          "label": "Condições laterais",
+          "parameter": "specified, nested, periodic_x",
+          "status": "explicit",
+          "values": {
+            "wrf-d01": "Especificada externamente (.true., .false., .false.)",
+            "wrf-d02": "Aninhada no d01 (.false., .true., .false.)"
+          }
+        },
+        {
+          "label": "Largura da fronteira externa",
+          "parameter": "spec_bdy_width, spec_zone, relax_zone",
+          "status": "explicit",
+          "values": {
+            "wrf-d01": "11 pontos (1 prescrito e 10 de relaxação)",
+            "wrf-d02": "—"
+          }
+        },
+        {
+          "label": "Assimilação por relaxação (FDDA)",
+          "parameter": "&fdda",
+          "status": "explicit",
+          "values": {
+            "wrf": "Bloco vazio"
+          }
+        },
+        {
+          "label": "Nudging de grade e de observações",
+          "parameter": "grid_fdda, obs_nudge_opt",
+          "status": "default",
+          "values": {
+            "wrf": "Desativados no guia (0, 0). Valores efetivos a confirmar na versão executada."
+          }
+        },
+        {
+          "label": "Atualização temporal da TSM",
+          "parameter": "sst_update",
+          "status": "default",
+          "values": {
+            "wrf": "Desativada no guia (0). Valor efetivo e fonte da TSM a confirmar."
+          }
+        }
+      ]
+    },
+    {
+      "id": "diagnosticos",
+      "title": "Diagnósticos e pós-processamento",
+      "rows": [
+        {
+          "label": "Diagnósticos em pressão (stream 23)",
+          "parameter": "p_lev_diags, io_form_auxhist23",
+          "status": "explicit",
+          "values": {
+            "wrf": "Ativados em NetCDF (1, 2)"
+          }
+        },
+        {
+          "label": "Níveis solicitados",
+          "parameter": "num_press_levels",
+          "status": "explicit",
+          "values": {
+            "wrf": "24"
+          }
+        },
+        {
+          "label": "Frequência nativa configurada (stream 23)",
+          "parameter": "auxhist23_interval",
+          "status": "explicit",
+          "values": {
+            "wrf-d01": "360 min (6 h)",
+            "wrf-d02": "60 min (1 h)"
+          }
+        },
+        {
+          "label": "Quadros por arquivo (streams 0 e 23)",
+          "parameter": "frames_per_outfile, frames_per_auxhist23",
+          "status": "explicit",
+          "values": {
+            "wrf": "1 em cada stream"
+          }
+        },
+        {
+          "label": "Extrapolação abaixo do terreno",
+          "parameter": "extrap_below_grnd",
+          "status": "explicit",
+          "values": {
+            "wrf": "Extrapolação adiabática (2), conforme o guia"
+          }
+        },
+        {
+          "label": "Pressão usada na interpolação",
+          "parameter": "use_tot_or_hyd_p",
+          "status": "default",
+          "values": {
+            "wrf": "Hidrostática no guia (2). Valor efetivo a confirmar."
+          }
+        },
+        {
+          "label": "Cadência do produto entregue",
+          "parameter": "Nomes dos arquivos",
+          "status": "received",
+          "values": {
+            "wrf-d01": "—",
+            "wrf-d02": "3 h (53 horários nominais)"
+          }
+        }
+      ]
+    }
+  ],
+  "pressure_levels_pa": [
+    100000,
+    97500,
+    95000,
+    92500,
+    90000,
+    87500,
+    85000,
+    82500,
+    80000,
+    77500,
+    75000,
+    70000,
+    65000,
+    60000,
+    55000,
+    50000,
+    45000,
+    40000,
+    35000,
+    30000,
+    25000,
+    20000,
+    15000,
+    10000
+  ],
+  "provenance": [
+    [
+      "Identidade do namelist",
+      "Confirmada",
+      "O SHA-256 do arquivo original arquivado na coleção científica confere com a cópia fornecida para documentação."
+    ],
+    [
+      "Correspondência com a entrega",
+      "Compatível",
+      "Foram conferidos os cabeçalhos dos 53 NetCDFs recebidos. A janela nominal e a lista ordenada dos 24 níveis coincidem. A grade de 879 × 786 pontos é compatível com as dimensões de massa do d02. A entrega contém índices horizontais e time = 0 sem unidade temporal. As datas dos nomes são corroboradas pelo agregado histórico no período sobreposto."
+    ],
+    [
+      "Identificação T2 / T3",
+      "Pendente",
+      "O namelist aponta o stream 23 para T2 e a saída principal para T3. Os cabeçalhos da entrega não trazem um identificador de execução. É preciso obter a relação entre esses rótulos e os arquivos nativos usados no pós-processamento."
+    ],
+    [
+      "Versão do WRF",
+      "Pendente",
+      "Os cabeçalhos registram metadados das bibliotecas NetCDF/HDF5. São necessários logs da execução, cabeçalhos nativos ou identificação do executável para recuperar versão, revisão e opções efetivas."
+    ],
+    [
+      "Condições iniciais e de contorno",
+      "Pendente",
+      "O inventário histórico indica ERA5 como origem. O namelist registra a cadência externa de 3 h, e os NetCDFs entregues carecem da identificação da fonte. Confirmar produto, versão e preparação com o inventário de entrada WPS, met_em e logs de real.exe."
+    ],
+    [
+      "Temperatura da superfície do mar (TSM)",
+      "Pendente",
+      "Identificar a fonte da TSM inicial e seu tratamento ao longo da integração com os metadados do WPS, de wrfinput e, se usado, de wrflowinp. O padrão documentado para sst_update aparece na tabela de dinâmica."
+    ],
+    [
+      "Amostragem e pós-processamento",
+      "Pendente",
+      "A entrega tem cadência nominal de 3 h por nome de arquivo. O intervalo de 1 h do d02 é o configurado para saídas nativas no namelist. Solicitar o script, a lista de saídas nativas usadas e o tratamento aplicado a chuva, vento e demais campos."
+    ],
+    [
+      "Projeção e geometria do aninhamento",
+      "Pendente",
+      "As coordenadas recuperadas para o produto d02 são compatíveis com Mercator. A projeção original e as geometrias completas precisam ser verificadas com namelist.wps e cabeçalhos ou coordenadas de geo_em, met_em ou wrfinput de d01 e d02. Essa verificação é necessária para o mapa do aninhamento."
+    ],
+    [
+      "Omega (ω)",
+      "Pendente",
+      "Em coordenadas de pressão, ω = Dp/Dt. O campo omega da entrega carece de metadados de unidades e método. Pa s⁻¹ é a unidade assumida no LEC com base no registro histórico. Confirmar a variável de origem, fórmula, unidade, convenção de sinal e interpolação com o código de preparação e os cabeçalhos nativos."
+    ],
+    [
+      "Extrapolação e pressão de superfície",
+      "Pendente",
+      "O namelist solicita extrapolação adiabática abaixo do terreno nos diagnósticos em pressão. A extrapolação efetiva da entrega depende da confirmação da execução e do pós-processamento. A entrega carece de pressão de superfície para identificar os pontos abaixo do terreno."
+    ]
+  ],
+  "reference": "https://www2.mmm.ucar.edu/wrf/users/wrf_users_guide/build/html/namelist_variables.html"
+}
